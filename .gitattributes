@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.mp4 binary
+*/comparar.html linguist-generated=true -diff
+*/index.html linguist-generated=true -diff
+*-LICENSE.txt -text

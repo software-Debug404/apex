@@ -1,0 +1,495 @@
+/* A fotografia, o desenho e o cursor compartilham a mesma moldura. */
+.blueprint,
+.plotter,
+.design-toggle {
+  display: none;
+}
+.intro-actions {
+  display: flex;
+  gap: clamp(16px, 2.05vw, 38px);
+  align-items: center;
+}
+.has-trace .design-toggle {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px #000;
+}
+.design-toggle svg {
+  color: var(--warm);
+}
+.design-toggle:is(:hover, :focus-visible, [aria-expanded='true']) {
+  color: var(--warm);
+}
+.design-toggle[aria-expanded='true'] svg {
+  transform: rotate(30deg);
+}
+.window,
+.blueprint,
+.develop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.window {
+  overflow: hidden;
+  display: none;
+}
+.has-trace .current .blueprint {
+  display: block;
+  background:
+    radial-gradient(ellipse at 68% 62%, #29353b80, transparent 51%),
+    linear-gradient(110deg, #080e12bf, #070e14f7 52%, #0c171fee);
+}
+.blueprint::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, #adc3dd21 1px, transparent 1px) 0 0/8% 100%,
+    linear-gradient(#adc3dd21 1px, transparent 1px) 0 0/100% 14.2%,
+    linear-gradient(90deg, #adc3dd10 1px, transparent 1px) 0 0/2% 100%,
+    linear-gradient(#adc3dd10 1px, transparent 1px) 0 0/100% 3.55%;
+  mask-image: radial-gradient(ellipse at 68% 63%, black 4%, transparent 68%);
+}
+.drawing {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: block;
+  stroke: #f1faff;
+  stroke-width: 2;
+}
+.construction {
+  stroke: #8da8b9;
+  opacity: 0.54;
+  stroke-width: 1;
+}
+.profile {
+  stroke-width: 3.1;
+}
+.coach {
+  stroke: #d1ecf9;
+  stroke-width: 1.65;
+  opacity: 0.84;
+}
+.shoulder {
+  stroke: #ff762e;
+  stroke-width: 3.6;
+}
+.rim {
+  stroke-width: 2.4;
+}
+.rim circle:nth-child(2),
+.rim circle:nth-child(3) {
+  stroke: #ff853d;
+  stroke-width: 3.6;
+}
+.hub {
+  stroke: #c9e6f5;
+  stroke-width: 1.6;
+}
+.hub circle:first-child {
+  stroke: var(--warm);
+}
+.develop {
+  width: 100%;
+  height: 74%;
+  top: 23%;
+}
+.develop i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(
+    transparent,
+    #ff8643 22%,
+    #fffbdf 48%,
+    #fff 64%,
+    #ff8b4d 80%,
+    transparent
+  );
+}
+.develop i::before,
+.develop i::after {
+  position: absolute;
+  content: '';
+  inset: 5% -16px 0;
+  background: radial-gradient(ellipse closest-side, #ff8e3a89, transparent);
+}
+.develop i::after {
+  inset: 12% -76px 14% 0;
+  background: linear-gradient(90deg, #ffd09c70, #ff7d292e 26%, transparent);
+  mask-image: linear-gradient(transparent, black 50%, transparent);
+}
+.scanning .window,
+.inspecting .current .window {
+  display: block;
+}
+.inspecting .current .window {
+  transform: translateX(var(--split));
+}
+.inspecting .current .blueprint {
+  transform: translateX(calc(-1 * var(--split)));
+}
+.inspecting .current .plotter {
+  display: block;
+  position: absolute;
+  left: 34%;
+  width: 62.5%;
+  top: 40%;
+  height: 39%;
+  z-index: 2;
+  pointer-events: auto;
+}
+.plotter input {
+  appearance: none;
+  margin: 0;
+  cursor: ew-resize;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.plotter input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.plotter input::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+.grip {
+  position: absolute;
+  left: var(--handle);
+  top: 57%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  background: #101417;
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 2px 20px #000a;
+  pointer-events: none;
+}
+.plotter input:focus-visible + .grip {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.plotter input:active + .grip {
+  background: var(--accent);
+  color: var(--ink);
+}
+.inspecting .stage,
+.inspecting .slide {
+  pointer-events: none;
+}
+.inspecting .stage :is(button, a) {
+  pointer-events: auto;
+}
+.inspecting .landscape,
+.inspecting .scene.current .lens {
+  animation: none;
+}
+.inspecting .scene.current .beam {
+  display: none !important;
+}
+@media (min-width: 901px) and (max-width: 1220px) {
+  .intro .btn {
+    min-width: 156px;
+    padding-inline: 18px;
+    gap: 18px;
+  }
+  .intro-actions {
+    gap: 16px;
+  }
+  .has-trace .design-toggle {
+    font-size: 13px;
+  }
+  .intro {
+    top: 43%;
+  }
+}
+@media (max-width: 760px) {
+  .intro-actions {
+    gap: 18px;
+  }
+  .showcase {
+    --macro: 1.08;
+    --near: 1.006;
+  }
+  .has-trace .design-toggle {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .drawing .profile {
+    stroke-width: 3.8;
+  }
+  .drawing .coach,
+  .drawing .hub {
+    stroke-width: 2.2;
+  }
+  .grip {
+    width: 36px;
+    height: 36px;
+    left: clamp(11px, var(--handle), calc(100% - 6px));
+  }
+}
+@media (max-width: 375px) {
+  .intro-actions {
+    gap: 14px;
+  }
+  .intro .btn {
+    padding-inline: 14px;
+    gap: 12px;
+  }
+  .has-trace .design-toggle {
+    font-size: 12px;
+  }
+}
+
+@keyframes scribe {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes spin-in {
+  from {
+    opacity: 0;
+    transform: rotate(-102deg) scale(0.52);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes plot-lines {
+  from {
+    opacity: 0;
+    transform: scaleX(0.42);
+  }
+  to {
+    opacity: 0.54;
+    transform: scaleX(1);
+  }
+}
+@keyframes survey {
+  from {
+    transform: scale(var(--macro, 1.23)) translateX(-1.5%);
+  }
+  37% {
+    transform: scale(var(--near, 1.024)) translateX(-0.25%);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes chase {
+  from {
+    transform: translateX(var(--approach, 10%)) scale(1.28);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes slot {
+  0% {
+    opacity: 0;
+    transform: translateY(102%) skewX(-25deg);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .design-toggle svg {
+    transition: transform 0.6s var(--ease);
+  }
+  .design-toggle:hover svg {
+    transform: rotate(90deg);
+  }
+  .design-toggle {
+    animation: lift 0.68s calc(var(--intro-delay) + 0.38s) var(--ease) backwards;
+  }
+  .design-toggle:focus-visible,
+  .intro .btn:focus-visible {
+    animation: none;
+  }
+  .plotter:not(:focus-within) .grip {
+    animation: lift 0.34s 0.26s var(--ease) backwards;
+  }
+  .has-trace .current:not(.exposing) .lens {
+    animation: none;
+  }
+  .has-trace .current:not(.exposing) .beam {
+    display: none !important;
+  }
+  .has-trace .scene.current.exposing .lens {
+    transform-origin: 66% 64%;
+    animation: survey 2.98s cubic-bezier(0.14, 0.62, 0.32, 1) backwards;
+  }
+  .has-trace.shifted .scene.current.exposing .lens {
+    animation: chase 1.75s var(--ease) backwards;
+  }
+  .has-trace .current img:not(.unavailable) ~ .beam {
+    animation-delay: 1.88s;
+    animation-duration: 1.5s;
+  }
+  .has-trace.shifted .current img:not(.unavailable) ~ .beam {
+    animation-delay: 1.05s;
+    animation-duration: 1.15s;
+  }
+  .intro h2 span em {
+    display: inline-block;
+    font-style: inherit;
+    animation: slot 0.74s calc(var(--intro-delay) + var(--digit) * 0.054s) var(--ease) backwards;
+  }
+  .intro h2 span:has(em) {
+    animation: none;
+  }
+  .exposing {
+    --ink-time: 1s;
+  }
+  .shifted .exposing {
+    --ink-time: 0.62s;
+  }
+  .exposing .drawing [pathLength] {
+    stroke-dasharray: 1;
+    animation: scribe calc(var(--ink-time) * 1.12)
+      calc(var(--ink-time) * (0.02 + var(--line, 0) * 0.048)) var(--ease) backwards;
+  }
+  .exposing .drawing .coach path {
+    animation-duration: calc(var(--ink-time) * 0.95);
+    animation-delay: calc(var(--ink-time) * (0.32 + var(--line) * 0.068));
+  }
+  .exposing .construction {
+    transform-origin: 660px 342px;
+    animation: plot-lines calc(var(--ink-time) * 0.65) var(--ease) backwards;
+  }
+  .exposing .hub {
+    animation: spin-in var(--ink-time) calc(var(--ink-time) * 0.27) var(--ease) backwards;
+  }
+  .exposing .drawing .shoulder,
+  .inspecting .drawing .shoulder {
+    filter: drop-shadow(0 0 6px #ff712b92);
+  }
+  .exposing .drawing .rim circle {
+    animation-delay: calc(var(--ink-time) * 0.12);
+  }
+  .inspecting .scene.current .lens,
+  .has-trace .scene.current .lens:has(img.unavailable) {
+    animation: none;
+  }
+}
+
+/* O desenho e a fotografia usam o recorte original do estoque. */
+.frame .negative {
+  position: absolute;
+  pointer-events: none;
+  width: 145%;
+  height: auto;
+  bottom: 0;
+  right: 0;
+  clip-path: polygon(128% 0, 128% 0, 100% 100%, 100% 100%);
+  background: linear-gradient(150deg, #1a242c, #0a1116);
+  stroke-width: 3.6;
+}
+.negative .coach,
+.negative .hub {
+  stroke-width: 2.35;
+}
+.negative .profile {
+  stroke-width: 4.4;
+}
+.negative .shoulder {
+  stroke-width: 4.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    transform: perspective(900px) rotateY(var(--bank, 0deg)) rotateX(var(--pitch, 0deg));
+    transition: transform 0.56s var(--ease);
+  }
+  .car:is(:hover, :focus-visible) .frame img {
+    transform-origin: var(--aim, 70%) 65%;
+  }
+
+  .transferring #ficha[open],
+  .transferring #ficha .detail-head img {
+    animation: none;
+  }
+  .transferring .frame {
+    transition: none;
+    transform: none;
+  }
+  .transferring::view-transition-group(apex-modelo) {
+    animation-duration: 0.64s;
+    animation-timing-function: cubic-bezier(0.32, 0.02, 0.14, 1);
+    overflow: clip;
+    border-radius: 8px;
+  }
+  .transferring::view-transition-old(apex-modelo),
+  .transferring::view-transition-new(apex-modelo) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 66% 61%;
+    animation-duration: 0.48s;
+  }
+  .transferring:has(#ficha[open])::view-transition-new(apex-modelo),
+  .transferring:not(:has(#ficha[open]))::view-transition-old(apex-modelo) {
+    object-position: left center;
+  }
+  .transferring::view-transition-group(root) {
+    animation-duration: 0.4s;
+  }
+  .transferring::view-transition-old(root),
+  .transferring::view-transition-new(root) {
+    animation-duration: 0.36s;
+  }
+  .transferring::view-transition {
+    pointer-events: none;
+  }
+  @supports (animation-timeline: view()) {
+    @keyframes aperture {
+      from {
+        clip-path: circle(11% at 50% 54%);
+      }
+      to {
+        clip-path: circle(76% at 50% 54%);
+      }
+    }
+    .photo {
+      animation-name: aperture;
+    }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.42s var(--ease),
+        content-visibility 0.42s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+}

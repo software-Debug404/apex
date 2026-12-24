@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1011">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Apex — Esportivos de alta performance</title>
+    <meta name="description" content="Explore a seleção de esportivos da Apex. Compare os modelos Porsche, Ferrari e McLaren e planeje sua visita ao showroom.">
+    <link rel="icon" href="assets/img/apex.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="assets/img/porsche.webp" fetchpriority="high">
+    <link rel="stylesheet" href="assets/css/apex.css">
+    <link rel="stylesheet" href="assets/css/movimento.css">
+    <script src="assets/js/apex.js" defer></script>
+    <script src="assets/js/aceleracao.js" defer></script>
+</head>
+<body>
+<div id="site" >
+<a class="skip" href="#estoque">Pular para o estoque</a>
+<header class="top">
+    <div class="width nav-row">
+            <a class="logo" href="#inicio" aria-label="Apex, início">
+        <img src="assets/img/apex.svg" width="46" height="31" alt="">
+        <span>APEX</span>
+    </a>
+        <nav id="nav" aria-label="Navegação principal">
+                            <a href="#inicio" aria-current="location">Início</a>
+                            <a href="#estoque" >Estoque</a>
+                            <a href="#desempenho" >Desempenho</a>
+                            <a href="#sobre" >A Apex</a>
+                            <a href="#duvidas" >Dúvidas</a>
+                    </nav>
+            <a class="btn outline top-visit" href="#visita" data-open="visita" data-modelo="">Agendar visita <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20M2 16h20"/></svg><svg class="icon icon-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+</header>
+<main>
+    <section id="inicio" class="showcase" aria-label="Esportivos em destaque" aria-roledescription="carrossel">
+        <h1 class="sr">Apex — Esportivos em destaque</h1>
+        <div class="landscape">
+                        <div class="scene current" data-scene="porsche" aria-hidden="false">
+                <div class="lens">
+                    <img width="1672" height="941" draggable="false" src="assets/img/porsche.webp"
+                         fetchpriority="high" alt="Porsche 911 GT3 RS laranja com rodas pretas e asa traseira, diante de montanhas com neblina.">
+                    <span class="beam near" aria-hidden="true"></span>
+                    <span class="beam far" aria-hidden="true"></span>
+                </div>
+            </div>
+                        <div class="scene " data-scene="ferrari" aria-hidden="true">
+                <div class="lens">
+                    <img width="1672" height="941" draggable="false" src="assets/img/ferrari.webp"
+                         fetchpriority="low" alt="Ferrari 296 GTB vermelha com pinças de freio amarelas em uma estrada de montanha.">
+                    <span class="beam near" aria-hidden="true"></span>
+                    <span class="beam far" aria-hidden="true"></span>
+                </div>
+            </div>
+                        <div class="scene " data-scene="mclaren" aria-hidden="true">
+                <div class="lens">
+                    <img width="1672" height="941" draggable="false" src="assets/img/mclaren.webp"
+                         fetchpriority="low" alt="McLaren 750S prata com rodas grafite em uma estrada à beira-mar.">
+                    <span class="beam near" aria-hidden="true"></span>
+                    <span class="beam far" aria-hidden="true"></span>
+                </div>
+            </div>
+                    </div>
+        <div class="width stage">
+                        <div class="slide" data-slide="porsche" role="group" aria-label="Porsche 911 GT3 RS" >
+                <div class="intro">
+                    <p class="label">Porsche</p>
+                    <h2><span style="--part:0">911</span> <span style="--part:1">GT3</span> <span style="--part:2">RS</span></h2>
+                    <a class="btn primary" data-open="ficha" data-modelo="porsche" href="#ficha" aria-label="Ver detalhes do Porsche 911 GT3 RS">Ver detalhes <svg class="icon icon-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                </div>
+                <dl class="specs">
+                                        <div><dt>Potência</dt><dd><b class="reading">525</b> <span>cv</span></dd></div>
+                                        <div><dt>0–100 km/h</dt><dd><b class="reading">3,2</b> <span>s</span></dd></div>
+                                        <div><dt>Vel. máxima</dt><dd><b class="reading">296</b> <span>km/h</span></dd></div>
+                                    </dl>
+            </div>
+                        <div class="slide" data-slide="ferrari" role="group" aria-label="Ferrari 296 GTB" hidden>
+                <div class="intro">
+                    <p class="label">Ferrari</p>
+                    <h2><span style="--part:0">296</span> <span style="--part:1">GTB</span></h2>
+                    <a class="btn primary" data-open="ficha" data-modelo="ferrari" href="#ficha" aria-label="Ver detalhes do Ferrari 296 GTB">Ver detalhes <svg class="icon icon-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                </div>
+                <dl class="specs">
+                                        <div><dt>Potência</dt><dd><b class="reading">830</b> <span>cv</span></dd></div>
+                                        <div><dt>0–100 km/h</dt><dd><b class="reading">2,9</b> <span>s</span></dd></div>
+                                        <div><dt>Vel. máxima</dt><dd><b class="reading">&gt;330</b> <span>km/h</span></dd></div>
+                                    </dl>
+            </div>
+                        <div class="slide" data-slide="mclaren" role="group" aria-label="McLaren 750S" hidden>
+                <div class="intro">
+                    <p class="label">McLaren</p>
+                    <h2><span style="--part:0">750S</span></h2>
+                    <a class="btn primary" data-open="ficha" data-modelo="mclaren" href="#ficha" aria-label="Ver detalhes do McLaren 750S">Ver detalhes <svg class="icon icon-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                </div>
+                <dl class="specs">
+                                        <div><dt>Potência</dt><dd><b class="reading">750</b> <span>cv</span></dd></div>
+                                        <div><dt>0–100 km/h</dt><dd><b class="reading">2,8</b> <span>s</span></dd></div>
+                                        <div><dt>Vel. máxima</dt><dd><b class="reading">332</b> <span>km/h</span></dd></div>
+                                    </dl>
+            </div>
+                        <div class="pager">
+                <a class="circle" data-step="-1" href="#inicio" aria-label="Modelo anterior"><svg class="icon icon-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                <a class="circle" data-step="1" href="#inicio" aria-label="Próximo modelo"><svg class="icon icon-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                <div class="counter" aria-hidden="true">
+                    <b>01</b>
+                    <span class="track" style="--n:3;--i:0"></span>
+                    <span>03</span>
+                </div>
+                <button class="playback" type="button" hidden aria-label="Pausar apresentação">
+                    <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none">
+                        <circle cx="22" cy="22" r="18" stroke="currentColor" opacity=".35"/>
+                        <circle class="countdown" cx="22" cy="22" r="18" transform="rotate(-90 22 22)" pathLength="100" stroke="var(--accent)" stroke-width="2" stroke-dasharray="100" stroke-dashoffset="100"/>
+                        <path class="pause" d="M19 16.5v11m6-11v11" stroke="currentColor" stroke-width="2.8"/>
+                        <path class="play" d="M18 15.5 28.5 22 18 28.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+            <p class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+    </section>
+    <section id="estoque" class="block width">
+        <div class="section-head">
+            <div>
+                <p class="label">Estoque</p>
+                <h2 class="heading">Nossa seleção</h2>
+            </div>
+            <a href="#comparar" class="btn outline compare" data-open="comparar"><svg class="icon icon-comparar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>Comparar modelos</a>
+        </div>
+        <div class="stock">
+                        <article>
+                <a class="car" href="#ficha" data-open="ficha" data-modelo="porsche">
+                    <div class="frame">
+                        <img src="assets/img/porsche.webp" width="1672" height="941" alt="" loading="lazy">
+                    </div>
+                    <div class="car-row">
+                        <div>
+                            <h3>Porsche 911 GT3 RS</h3>
+                            <p>2025 <i></i> 1.250 km <i></i> 525 cv</p>
+                        </div>
+                        <span class="circle"><svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <strong>R$ 3.290.000</strong>
+                </a>
+            </article>
+                        <article>
+                <a class="car" href="#ficha" data-open="ficha" data-modelo="ferrari">
+                    <div class="frame">
+                        <img src="assets/img/ferrari.webp" width="1672" height="941" alt="" loading="lazy">
+                    </div>
+                    <div class="car-row">
+                        <div>
+                            <h3>Ferrari 296 GTB</h3>
+                            <p>2024 <i></i> 2.100 km <i></i> 830 cv</p>
+                        </div>
+                        <span class="circle"><svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <strong>R$ 3.890.000</strong>
+                </a>
+            </article>
+                        <article>
+                <a class="car" href="#ficha" data-open="ficha" data-modelo="mclaren">
+                    <div class="frame">
+                        <img src="assets/img/mclaren.webp" width="1672" height="941" alt="" loading="lazy">
+                    </div>
+                    <div class="car-row">
+                        <div>
+                            <h3>McLaren 750S</h3>
+                            <p>2025 <i></i> 890 km <i></i> 750 cv</p>
+                        </div>
+                        <span class="circle"><svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                    </div>
+                    <strong>R$ 4.190.000</strong>
+                </a>
+            </article>
+                    </div>
+    </section>
+    <section id="desempenho" class="run" aria-labelledby="run-title">
+    <div class="width run-layout">
+        <div class="run-info">
+            <p class="label">Desempenho</p>
+            <h2 class="heading" id="run-title">0 a 100 km/h</h2>
+            <p class="run-tip">Simulação com os tempos de fábrica.</p>
+            <div class="run-cars" role="group" aria-label="Aceleração por modelo">
+                                    <button type="button" disabled data-run="porsche" data-duration="3200"
+                            aria-pressed="true">
+                        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+                            <circle cx="14" cy="14" r="13.2" fill="none" stroke="currentColor"/>
+                            <path d="M11 9 19 14 11 19Z" fill="currentColor"/>
+                        </svg>
+                        <span>Porsche 911 GT3 RS</span>
+                        <strong>3,2 s</strong>
+                    </button>
+                                    <button type="button" disabled data-run="ferrari" data-duration="2900"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+                            <circle cx="14" cy="14" r="13.2" fill="none" stroke="currentColor"/>
+                            <path d="M11 9 19 14 11 19Z" fill="currentColor"/>
+                        </svg>
+                        <span>Ferrari 296 GTB</span>
+                        <strong>2,9 s</strong>
+                    </button>
+                                    <button type="button" disabled data-run="mclaren" data-duration="2800"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+                            <circle cx="14" cy="14" r="13.2" fill="none" stroke="currentColor"/>
+                            <path d="M11 9 19 14 11 19Z" fill="currentColor"/>
+                        </svg>
+                        <span>McLaren 750S</span>
+                        <strong>2,8 s</strong>
+                    </button>
+                            </div>
+        </div>
+        <div class="cluster" aria-hidden="true">
+            <svg viewBox="0 0 480 420" fill="none" class="gauge" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="rev" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop stop-color="#ff9b47" />
+                        <stop offset=".56" stop-color="#ff6821" />
+                        <stop offset="1" stop-color="#ff4213" />
+                    </linearGradient>
+                    <path id="arc" d="M86.29 341.68 A190 190 0 1 1 393.71 341.68" pathLength="100"/>
+                </defs>
+                <g stroke-width="1">
+                    <use href="#arc" stroke="#ffffff30" transform="translate(-32.84 -31.47) scale(1.13684)" />
+                    <use href="#arc" stroke="#ffffff2b" transform="translate(24 23) scale(.9)" />
+                    <use href="#arc" stroke="#363b3d" stroke-width="7"/>
+                    <use href="#arc" class="meter-fill" stroke="url(#rev)" stroke-width="7" stroke-dasharray="100"/>
+                                        <path d="M240 30V15" transform="rotate(-126 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="121.07" y="316.4"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">0</text>
+                                        <path d="M240 30V25" transform="rotate(-123.48 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-120.96 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-118.44 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-115.92 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(-113.4 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-110.88 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-108.36 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-105.84 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-103.32 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(-100.8 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="95.6" y="257.55"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">10</text>
+                                        <path d="M240 30V25" transform="rotate(-98.28 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-95.76 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-93.24 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-90.72 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(-88.2 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-85.68 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-83.16 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-80.64 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-78.12 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(-75.6 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="97.62" y="193.44"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">20</text>
+                                        <path d="M240 30V25" transform="rotate(-73.08 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-70.56 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-68.04 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-65.52 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(-63 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-60.48 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-57.96 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-55.44 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-52.92 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(-50.4 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="126.73" y="136.3"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">30</text>
+                                        <path d="M240 30V25" transform="rotate(-47.88 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-45.36 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-42.84 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-40.32 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(-37.8 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-35.28 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-32.76 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-30.24 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-27.72 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(-25.2 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="177.41" y="96.99"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">40</text>
+                                        <path d="M240 30V25" transform="rotate(-22.68 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-20.16 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-17.64 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-15.12 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(-12.6 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-10.08 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-7.56 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-5.04 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(-2.52 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(0 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="240" y="83"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">50</text>
+                                        <path d="M240 30V25" transform="rotate(2.52 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(5.04 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(7.56 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(10.08 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(12.6 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(15.12 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(17.64 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(20.16 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(22.68 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(25.2 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="302.59" y="96.99"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">60</text>
+                                        <path d="M240 30V25" transform="rotate(27.72 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(30.24 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(32.76 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(35.28 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(37.8 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(40.32 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(42.84 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(45.36 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(47.88 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(50.4 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="353.27" y="136.3"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">70</text>
+                                        <path d="M240 30V25" transform="rotate(52.92 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(55.44 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(57.96 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(60.48 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(63 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(65.52 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(68.04 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(70.56 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(73.08 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(75.6 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="382.38" y="193.44"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">80</text>
+                                        <path d="M240 30V25" transform="rotate(78.12 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(80.64 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(83.16 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(85.68 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(88.2 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(90.72 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(93.24 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(95.76 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(98.28 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(100.8 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="384.4" y="257.55"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">90</text>
+                                        <path d="M240 30V25" transform="rotate(103.32 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(105.84 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(108.36 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(110.88 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V20" transform="rotate(113.4 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(115.92 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(118.44 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(120.96 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V25" transform="rotate(123.48 240 230)"
+                          stroke="#a2a8ac" stroke-width="1"/>
+                                        <path d="M240 30V15" transform="rotate(126 240 230)"
+                          stroke="#fafafa" stroke-width="2"/>
+                                        <text x="358.93" y="316.4"
+                          dominant-baseline="central" text-anchor="middle" class="tick-label">100</text>
+                                    </g>
+                <g class="needle" transform="rotate(126 240 230)">
+                    <path fill="#ff601f" d="M238.6 16h2.8l5.1 39-6.5 12-6.5-12Z"/>
+                    <path fill="#fff" d="M239 16h2l1 25h-4Z"/>
+                </g>
+            </svg>
+            <div class="dial-value">
+                <b class="speed">100</b>
+                <span>km/h</span>
+            </div>
+            <div class="elapsed">
+                <span class="elapsed-time">3,20</span> s
+            </div>
+        </div>
+    </div>
+</section>
+    <section id="sobre" class="about">
+        <div class="photo"><img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja."></div>
+        <div class="about-copy">
+            <p class="label">A Apex</p>
+            <h2 class="heading">A escolha começa ao volante.</h2>
+            <p>Um seis-cilindros que pede giros altos ou a resposta imediata de um híbrido? Na Apex, a escolha começa pelo que você quer sentir ao volante.</p>
+            <p>Na nossa loja em São Paulo, você pode ver os modelos lado a lado, conhecer o histórico de cada exemplar e ajustar a posição de dirigir antes de decidir.</p>
+                <a class="btn primary" href="#visita" data-open="visita" data-modelo="">Agendar visita <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+    </section>
+    <section id="duvidas" class="block width faq">
+        <div>
+            <p class="label">Atendimento</p>
+            <h2 class="heading">Dúvidas <br>frequentes</h2>
+        </div>
+        <div class="answers">
+                        <details><summary>Como funciona a visita à Apex? <svg class="icon icon-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>Escolha o modelo, a data e o horário. Nesta demonstração, você pode baixar um lembrete para a sua agenda. A loja é fictícia e nenhuma reserva é enviada.</p></details>
+                        <details><summary>Posso comparar os carros? <svg class="icon icon-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>Sim. Em “Comparar modelos”, veja o preço, a motorização e o desempenho dos três esportivos lado a lado. Selecione o nome de um deles para abrir a ficha completa.</p></details>
+                        <details><summary>Os preços e as fotos são reais? <svg class="icon icon-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>Este é um catálogo de demonstração. Preços, anos e quilometragens são fictícios. As imagens foram geradas com IA e as fichas técnicas usam dados dos fabricantes.</p></details>
+                        <details><summary>O que significam os números de desempenho? <svg class="icon icon-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></summary><p>A potência é medida em cavalos-vapor (cv). A aceleração mostra quantos segundos o carro leva para sair do repouso e chegar a 100 km/h. A velocidade máxima é a informada pela marca.</p></details>
+                    </div>
+    </section>
+</main>
+<footer>
+    <div class="width foot">
+            <a class="logo" href="#inicio" aria-label="Apex, início">
+        <img src="assets/img/apex.svg" width="46" height="31" alt="">
+        <span>APEX</span>
+    </a>
+        <div class="credits">
+            <p class="security-note">
+              Feito com
+              <span class="footer-heart" data-fa="heart">
+                <svg class="fa-svg" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9l180.7-168.7c30.4-28.3 47.6-68 47.6-109.5v-5.8C512 115.3 461.6 56 392.2 48.6c-45.6-4.9-89.7 10.7-121.9 42.9L256 105.8l-14.3-14.3c-32.2-32.2-76.3-47.8-121.9-42.9C50.4 56 0 115.3 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"></path>
+                </svg>
+              </span>
+              <a href="https://cowboydev.com.br/" target="_blank" rel="author external noopener noreferrer" aria-label="Visitar o site da CowBoyDev (abre em nova aba)">CowBoyDev</a>
+            </p>
+            <small>Projeto de demonstração · Estoque fictício</small>
+        </div>
+        <a class="back" href="#inicio">Voltar ao topo <svg class="icon icon-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+    </div>
+</footer>
+</div>
+<dialog id="ficha" aria-labelledby="nome-porsche" >
+        <a class="close circle" href="#inicio" aria-label="Fechar" data-close autofocus><svg class="icon icon-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></a>
+            <article class="detail" data-detail="porsche" >
+            <div class="detail-scroll">
+                <div class="detail-head">
+                    <img loading="lazy" width="1672" height="941" src="assets/img/porsche.webp" alt="Porsche 911 GT3 RS laranja com rodas pretas e asa traseira, diante de montanhas com neblina.">
+                    <div>
+                        <p class="label">Porsche</p>
+                        <h2 id="nome-porsche">911 GT3 RS</h2>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <p>O seis-cilindros aspirado fica atrás do eixo traseiro. A asa ajustável e as saídas de ar sobre as rodas dianteiras ajudam a manter o carro colado ao asfalto nas curvas.</p>
+                    <dl class="facts">
+                                                <div><dt>Potência</dt><dd>525 cv</dd></div>
+                                                <div><dt>0–100 km/h</dt><dd>3,2 s</dd></div>
+                                                <div><dt>Vel. máxima</dt><dd>296 km/h</dd></div>
+                                                <div><dt>Motor</dt><dd>Boxer 4.0 de 6 cilindros</dd></div>
+                                                <div><dt>Torque</dt><dd>465 Nm</dd></div>
+                                                <div><dt>Câmbio</dt><dd>PDK de 7 marchas</dd></div>
+                                                <div><dt>Tração</dt><dd>Traseira</dd></div>
+                                                <div><dt>Cor</dt><dd>Laranja lava</dd></div>
+                                                <div><dt>Ano</dt><dd>2025</dd></div>
+                                                <div><dt>Rodagem</dt><dd>1.250 km</dd></div>
+                                            </dl>
+                    <a class="source" href="https://www.porsche.com/brazil/pt/models/911/911-gt3-rs/911-gt3-rs/" rel="noopener noreferrer" target="_blank">Ficha do fabricante <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+            </div>
+            <div class="detail-foot">
+                <div><small>Valor do veículo</small><strong>R$ 3.290.000</strong></div>
+                    <a class="btn primary" href="#visita" data-open="visita" data-modelo="porsche">Agendar visita <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+        </article>
+            <article class="detail" data-detail="ferrari" hidden>
+            <div class="detail-scroll">
+                <div class="detail-head">
+                    <img loading="lazy" width="1672" height="941" src="assets/img/ferrari.webp" alt="Ferrari 296 GTB vermelha com pinças de freio amarelas em uma estrada de montanha.">
+                    <div>
+                        <p class="label">Ferrari</p>
+                        <h2 id="nome-ferrari">296 GTB</h2>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <p>Na 296 GTB, o motor elétrico pode mover o carro sozinho. No modo Qualify, ele trabalha junto com o V6 biturbo para entregar os 830 cv às rodas traseiras.</p>
+                    <dl class="facts">
+                                                <div><dt>Potência</dt><dd>830 cv</dd></div>
+                                                <div><dt>0–100 km/h</dt><dd>2,9 s</dd></div>
+                                                <div><dt>Vel. máxima</dt><dd>&gt;330 km/h</dd></div>
+                                                <div><dt>Motor</dt><dd>V6 3.0 biturbo híbrido</dd></div>
+                                                <div><dt>Torque</dt><dd>740 Nm</dd></div>
+                                                <div><dt>Câmbio</dt><dd>F1 DCT de 8 marchas</dd></div>
+                                                <div><dt>Tração</dt><dd>Traseira</dd></div>
+                                                <div><dt>Cor</dt><dd>Vermelho Rosso Corsa</dd></div>
+                                                <div><dt>Ano</dt><dd>2024</dd></div>
+                                                <div><dt>Rodagem</dt><dd>2.100 km</dd></div>
+                                            </dl>
+                    <a class="source" href="https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_296_GTB_final_gbr.pdf#page=15" rel="noopener noreferrer" target="_blank">Ficha do fabricante <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+            </div>
+            <div class="detail-foot">
+                <div><small>Valor do veículo</small><strong>R$ 3.890.000</strong></div>
+                    <a class="btn primary" href="#visita" data-open="visita" data-modelo="ferrari">Agendar visita <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+        </article>
+            <article class="detail" data-detail="mclaren" hidden>
+            <div class="detail-scroll">
+                <div class="detail-head">
+                    <img loading="lazy" width="1672" height="941" src="assets/img/mclaren.webp" alt="McLaren 750S prata com rodas grafite em uma estrada à beira-mar.">
+                    <div>
+                        <p class="label">McLaren</p>
+                        <h2 id="nome-mclaren">750S</h2>
+                    </div>
+                </div>
+                <div class="detail-body">
+                    <p>O V8 biturbo fica logo atrás dos dois ocupantes. A estrutura de fibra de carbono mantém o peso baixo e o aerofólio traseiro muda de ângulo durante a frenagem.</p>
+                    <dl class="facts">
+                                                <div><dt>Potência</dt><dd>750 cv</dd></div>
+                                                <div><dt>0–100 km/h</dt><dd>2,8 s</dd></div>
+                                                <div><dt>Vel. máxima</dt><dd>332 km/h</dd></div>
+                                                <div><dt>Motor</dt><dd>V8 4.0 biturbo</dd></div>
+                                                <div><dt>Torque</dt><dd>800 Nm</dd></div>
+                                                <div><dt>Câmbio</dt><dd>SSG de 7 marchas</dd></div>
+                                                <div><dt>Tração</dt><dd>Traseira</dd></div>
+                                                <div><dt>Cor</dt><dd>Prata metálico</dd></div>
+                                                <div><dt>Ano</dt><dd>2025</dd></div>
+                                                <div><dt>Rodagem</dt><dd>890 km</dd></div>
+                                            </dl>
+                    <a class="source" href="https://www.mclaren.com/cars/gl_en/750s" rel="noopener noreferrer" target="_blank">Ficha do fabricante <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+            </div>
+            <div class="detail-foot">
+                <div><small>Valor do veículo</small><strong>R$ 4.190.000</strong></div>
+                    <a class="btn primary" href="#visita" data-open="visita" data-modelo="mclaren">Agendar visita <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+        </article>
+    </dialog>
+<dialog id="comparar" aria-labelledby="compare-title" >
+        <a class="close circle" href="#estoque" aria-label="Fechar" data-close autofocus><svg class="icon icon-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></a>
+    <h2 id="compare-title" class="dialog-title">Comparar modelos</h2>
+    <table>
+        <thead>
+            <tr>
+                <td></td>
+                                <th scope="col">
+                    <a href="#ficha" data-open="ficha" data-modelo="porsche">
+                        <span>Porsche</span>
+                        911 GT3 RS <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>                    </a>
+                </th>
+                                <th scope="col">
+                    <a href="#ficha" data-open="ficha" data-modelo="ferrari">
+                        <span>Ferrari</span>
+                        296 GTB <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>                    </a>
+                </th>
+                                <th scope="col">
+                    <a href="#ficha" data-open="ficha" data-modelo="mclaren">
+                        <span>McLaren</span>
+                        750S <svg class="icon icon-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>                    </a>
+                </th>
+                            </tr>
+        </thead>
+        <tbody>
+                        <tr>
+                <th scope="row">Potência</th>
+                                <td>525 cv</td>
+                                <td>830 cv</td>
+                                <td>750 cv</td>
+                            </tr>
+                        <tr>
+                <th scope="row">0–100 km/h</th>
+                                <td>3,2 s</td>
+                                <td>2,9 s</td>
+                                <td>2,8 s</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Vel. máxima</th>
+                                <td>296 km/h</td>
+                                <td>&gt;330 km/h</td>
+                                <td>332 km/h</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Motor</th>
+                                <td>Boxer 4.0 de 6 cilindros</td>
+                                <td>V6 3.0 biturbo híbrido</td>
+                                <td>V8 4.0 biturbo</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Torque</th>
+                                <td>465 Nm</td>
+                                <td>740 Nm</td>
+                                <td>800 Nm</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Câmbio</th>
+                                <td>PDK de 7 marchas</td>
+                                <td>F1 DCT de 8 marchas</td>
+                                <td>SSG de 7 marchas</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Tração</th>
+                                <td>Traseira</td>
+                                <td>Traseira</td>
+                                <td>Traseira</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Cor</th>
+                                <td>Laranja lava</td>
+                                <td>Vermelho Rosso Corsa</td>
+                                <td>Prata metálico</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Ano</th>
+                                <td>2025</td>
+                                <td>2024</td>
+                                <td>2025</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Rodagem</th>
+                                <td>1.250 km</td>
+                                <td>2.100 km</td>
+                                <td>890 km</td>
+                            </tr>
+                        <tr>
+                <th scope="row">Preço em R$</th>
+                                <td>3.290.000</td>
+                                <td>3.890.000</td>
+                                <td>4.190.000</td>
+                            </tr>
+        </tbody>
+    </table>
+</dialog>
+<dialog id="visita" aria-labelledby="visit-title" >
+        <a class="close circle" href="#inicio" aria-label="Fechar" data-close autofocus><svg class="icon icon-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></a>
+    <p class="label">Showroom Apex</p>
+    <h2 id="visit-title" class="dialog-title">Agendar visita</h2>
+    <p>Planeje uma hora para conhecer o carro. O atendimento é de segunda a sábado, no horário de Brasília.</p>
+    <form action="#visita" method="dialog">
+        <label>Modelo
+            <select name="modelo" required>
+                            <option value="porsche" selected>Porsche 911 GT3 RS</option>
+                            <option value="ferrari" >Ferrari 296 GTB</option>
+                            <option value="mclaren" >McLaren 750S</option>
+                        </select>
+        </label>
+        <div class="date-row">
+            <label>Data
+                <input type="date" name="data" required aria-describedby="date-note">
+            </label>
+            <label>Horário
+                <select name="hora" required>
+                    <option value="">Escolher</option>
+                                            <option>10:00</option>
+                                            <option>11:00</option>
+                                            <option>14:00</option>
+                                            <option>15:00</option>
+                                            <option>16:00</option>
+                                            <option>17:00</option>
+                                    </select>
+            </label>
+        </div>
+        <small id="date-note" role="status" class="">Escolha uma data a partir de amanhã, em até 90 dias.</small>
+        <p class="demo">Esta é uma simulação. Você receberá um arquivo de calendário (.ics), sem reserva na loja.</p>
+        <button class="btn primary" type="submit">Baixar lembrete <svg class="icon icon-baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></button>
+    </form>
+</dialog>
+<script>
+// Na versão HTML, o lembrete é gerado no navegador. Nada sai do dispositivo.
+(() => {
+  'use strict';
+
+  const form = document.querySelector('#visita form');
+  const { modelo, data, hora } = form.elements;
+  const modelos = new Map(Array.from(modelo.options, (item) => [item.value, item.text]));
+  const horarios = new Set(Array.from(hora.options, (item) => item.value).filter(Boolean));
+  const brasilia = new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hourCycle: 'h23',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  // Obtém data e hora de Brasília mesmo quando o aparelho está em outro fuso.
+  function local(instante) {
+    const partes = Object.fromEntries(
+      brasilia.formatToParts(instante).map(({ type, value }) => [type, value]),
+    );
+    return Date.UTC(partes.year, partes.month - 1, partes.day, partes.hour, partes.minute);
+  }
+
+  const dia = 86400000;
+  function limites() {
+    const hoje = Math.floor(local(Date.now()) / dia) * dia;
+    data.min = new Date(hoje + dia).toISOString().slice(0, 10);
+    data.max = new Date(hoje + 90 * dia).toISOString().slice(0, 10);
+  }
+  limites();
+  window.addEventListener('pageshow', limites);
+  form.addEventListener('focusin', limites);
+
+  function calendario(ms) {
+    return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  }
+
+  form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    limites();
+    if (!form.reportValidity() || !modelos.has(modelo.value) || !horarios.has(hora.value)) return;
+    if (data.valueAsDate.getUTCDay() === 0) {
+      data.setCustomValidity('A loja fecha aos domingos. Escolha outra data.');
+      data.reportValidity();
+      return;
+    }
+
+    const horario = Date.parse(data.value + 'T' + hora.value + ':00Z');
+    const inicio = horario + (horario - local(horario));
+    const titulo = modelos.get(modelo.value).replace(/[\\,;]/g, '\\$&').replace(/\r?\n/g, '\\n');
+    const linhas = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Apex//Visita de demonstracao//PT-BR',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:visita-' + modelo.value + '-' + calendario(inicio) + '@apex.invalid',
+      'DTSTAMP:' + calendario(Date.now()),
+      'DTSTART:' + calendario(inicio),
+      'DTEND:' + calendario(inicio + 3600000),
+      'SUMMARY:Apex | Visita de demonstração — ' + titulo,
+      'DESCRIPTION:Lembrete de demonstração. Nenhuma reserva foi feita.',
+      'STATUS:TENTATIVE',
+      'END:VEVENT',
+      'END:VCALENDAR',
+      '',
+    ];
+    const arquivo = new Blob([linhas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(arquivo);
+    link.download = 'apex-' + modelo.value + '-' + data.value + '.ics';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  });
+
+  // O carrossel também atualiza os links de fallback a cada troca de carro.
+  const ancoras = new MutationObserver((mudancas) => {
+    for (const { target } of mudancas) {
+      if (target.getAttribute('href') !== '#inicio') target.setAttribute('href', '#inicio');
+    }
+  });
+  document.querySelectorAll('[data-step]').forEach((link) => {
+    ancoras.observe(link, { attributes: true, attributeFilter: ['href'] });
+  });
+})();
+</script>
+</body>
+</html>

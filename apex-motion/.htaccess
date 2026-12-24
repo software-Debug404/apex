@@ -1,0 +1,8 @@
+Options -Indexes
+<FilesMatch "^\.|^(?:catalogo|componentes|paineis|tracado|desempenho)\.php$|^README\.md$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_dir.c>
+  DirectoryIndex disabled
+  DirectoryIndex index.php index.html
+</IfModule>

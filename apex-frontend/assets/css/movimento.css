@@ -1,0 +1,681 @@
+/* Na abertura, os fachos ficam presos à foto mesmo em recortes verticais. */
+.beam,
+.playback .play,
+.playback.stopped .pause {
+  display: none;
+}
+.playback.stopped .play {
+  display: block;
+}
+.reading {
+  font-weight: inherit;
+  position: relative;
+}
+.playback {
+  display: grid;
+  place-items: center;
+  margin-left: 4px;
+  width: 44px;
+  height: 44px;
+  border-radius: 100%;
+}
+.playback:hover {
+  color: var(--warm);
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  .counter {
+    gap: 8px;
+    margin-left: 5px;
+  }
+  .playback {
+    margin-left: 0;
+  }
+  .track {
+    width: 52px;
+  }
+}
+@media (max-width: 440px) {
+  .counter {
+    margin-left: 2px;
+    gap: 10px;
+  }
+  .pager {
+    gap: 9px;
+  }
+  .playback {
+    margin-left: 0;
+    margin-right: -4px;
+  }
+  .track {
+    min-width: 28px;
+  }
+}
+
+@keyframes ignition {
+  0% {
+    transform: scale(var(--start, 1.56));
+    filter: brightness(0.38) saturate(0.76);
+  }
+  22% {
+    filter: brightness(0.73) saturate(1.12);
+  }
+  55% {
+    filter: brightness(1.05);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+@keyframes headlights {
+  0% {
+    opacity: 0;
+    scale: 0.28;
+  }
+  17% {
+    opacity: 1;
+    scale: 1.14;
+  }
+  34% {
+    opacity: 0.77;
+    scale: 0.86;
+  }
+  65% {
+    opacity: 0.34;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.65;
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-130%) skewX(-24deg);
+  }
+  to {
+    transform: translateX(290%) skewX(-24deg);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes lettering {
+  0% {
+    transform: translate(-0.26em, 115%) skewX(-18deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes open-menu {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes kick {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.38);
+  }
+  42% {
+    transform: scale(0.97);
+  }
+  60% {
+    transform: scale(1.22);
+  }
+}
+@keyframes enter-panel {
+  from {
+    opacity: 0.2;
+    translate: 0 44px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+@keyframes open-photo {
+  from {
+    clip-path: inset(10% 21% round 12px);
+    transform: translateY(0);
+  }
+  to {
+    clip-path: inset(0 round 0);
+    transform: translateY(0);
+  }
+}
+@keyframes hover-action {
+  0% {
+    translate: 0;
+  }
+  44% {
+    translate: 160%;
+  }
+  45% {
+    opacity: 0;
+  }
+  46% {
+    translate: -160%;
+    opacity: 0;
+  }
+  100% {
+    translate: 0;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Abertura em três tempos, sem tela de espera. */
+  .showcase {
+    --intro-delay: 0.22s;
+    --camera: 2.45s;
+  }
+  .showcase.shifted {
+    --intro-delay: 0.025s;
+    --camera: 1.85s;
+    --start: 1.22;
+  }
+  .scene.current .lens {
+    transform-origin: 64% 63%;
+    animation: ignition var(--camera) cubic-bezier(0.18, 0.72, 0.18, 1) backwards;
+  }
+  .scene.current .lens:has(img.unavailable) {
+    animation: none;
+  }
+  .current img:not(.unavailable) ~ .beam {
+    display: block;
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 15%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      closest-side,
+      #ffffff 3%,
+      #e5f6ffea 9%,
+      #b9dcff81 24%,
+      #88cfff2c 55%,
+      transparent 100%
+    );
+    animation: headlights 1.62s 0.52s ease-out backwards;
+  }
+  .beam::after {
+    content: '';
+    position: absolute;
+    inset: 47% -94%;
+    background: radial-gradient(ellipse closest-side, #faffffed, #7bb4ef68 43%, transparent 100%);
+  }
+  .beam.far {
+    width: 9% !important;
+  }
+  [data-scene='porsche'] .near {
+    --x: 54.9%;
+    --y: 57.7%;
+  }
+  [data-scene='porsche'] .far {
+    --x: 39.65%;
+    --y: 57.6%;
+  }
+  [data-scene='ferrari'] .near {
+    --x: 55.1%;
+    --y: 59.15%;
+  }
+  [data-scene='ferrari'] .far {
+    --x: 36.1%;
+    --y: 60.85%;
+  }
+  [data-scene='mclaren'] .near {
+    --x: 54.35%;
+    --y: 60.4%;
+  }
+  [data-scene='mclaren'] .far {
+    --x: 38.5%;
+    --y: 60.9%;
+  }
+  .intro h2 {
+    overflow: clip;
+    overflow-clip-margin: 0.08em;
+    padding-inline-end: 0.07em;
+  }
+  .intro h2 span {
+    display: inline-block;
+    animation: lettering 0.82s calc(var(--intro-delay) + 0.1s + var(--part) * 0.108s) var(--ease)
+      backwards;
+  }
+  .intro .label {
+    animation: lift 0.75s var(--intro-delay) var(--ease) backwards;
+  }
+  .intro .label::before {
+    transform-origin: left;
+    animation: unfold 0.65s var(--intro-delay) var(--ease) backwards;
+  }
+  .intro .btn {
+    animation: lift 0.65s calc(var(--intro-delay) + 0.29s) var(--ease) backwards;
+  }
+  .nav-row {
+    animation: lift 0.64s var(--ease) backwards;
+  }
+  .pager {
+    animation: lift 0.66s 0.55s var(--ease) backwards;
+  }
+  .specs > div {
+    animation: lift 0.68s calc(var(--intro-delay) + 0.3s + var(--offset, 0s)) var(--ease) backwards;
+  }
+  .specs > div:nth-child(2) {
+    --offset: 0.09s;
+  }
+  .specs > div:nth-child(3) {
+    --offset: 0.18s;
+  }
+  .reading[data-counter] {
+    color: transparent;
+  }
+  .reading[data-counter]::after {
+    content: attr(data-counter);
+    position: absolute;
+    inset: 0;
+    text-align: right;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .btn,
+  .frame {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn::before,
+  .frame::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: -20% 50% -20% 0;
+    background: linear-gradient(100deg, transparent, #fff4, transparent);
+    transform: translateX(-130%) skewX(-24deg);
+  }
+  .intro .btn::before {
+    animation: sweep 0.85s calc(var(--intro-delay) + 0.78s) ease-in-out backwards;
+  }
+  .btn:is(:hover, :focus-visible)::before,
+  .car:is(:hover, :focus-visible) .frame::after {
+    animation: sweep 0.78s ease-in-out;
+  }
+  .btn:hover .icon-seta {
+    animation: hover-action 0.52s var(--ease);
+  }
+  .car .circle {
+    transition:
+      color 0.3s,
+      background 0.3s,
+      border-color 0.3s,
+      transform 0.55s var(--ease);
+  }
+  .car:is(:hover, :focus-visible) .circle {
+    transform: rotate(45deg);
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .car .frame img {
+    transition: transform 0.88s var(--ease);
+  }
+  .car:is(:hover, :focus-visible) .frame img {
+    transform: scale(1.12);
+    transform-origin: 70% 60%;
+  }
+  .top::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    transform: scaleX(var(--scroll, 0));
+    transform-origin: left;
+    background: var(--accent);
+  }
+  .expanded #nav {
+    animation: open-menu 0.38s var(--ease);
+  }
+  .expanded #nav a {
+    animation: lift 0.35s var(--ease);
+  }
+  dialog[open] {
+    animation: enter-panel 0.43s var(--ease) backwards;
+  }
+  .detail:not([hidden]) .detail-head img {
+    animation: ignition 0.84s var(--ease);
+    transform-origin: 64% 60%;
+    --start: 1.16;
+  }
+  .facts > div,
+  dialog tr {
+    animation: lift 0.48s calc(0.06s + var(--item, 0) * 0.032s) var(--ease) backwards;
+  }
+  details[open] p {
+    animation: lift 0.32s var(--ease);
+  }
+  .credits:is(:hover, :focus-within) .footer-heart {
+    animation: kick 0.72s var(--ease);
+  }
+  /* Leitura e rolagem continuam nativas em todos os navegadores. */
+  @supports (animation-timeline: scroll()) {
+    @keyframes parallax {
+      to {
+        transform: translateY(16%) scale(1.18);
+      }
+    }
+    @keyframes camera-in {
+      from {
+        transform: scale(1.42) translateX(5%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    .landscape {
+      animation: parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100svh;
+      transform-origin: 70% 66%;
+    }
+    .photo {
+      animation: open-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 86%;
+    }
+    .photo img {
+      animation: camera-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 70%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  .showcase {
+    --start: 1.25;
+  }
+  .showcase.shifted {
+    --start: 1.14;
+  }
+  .scene .lens {
+    transform-origin: 69% 67%;
+  }
+  .landscape {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .car:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+}
+.shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  z-index: 5;
+  transform: skewX(-13deg);
+  background: linear-gradient(
+    transparent,
+    var(--accent) 30%,
+    #ffd3af 48%,
+    var(--accent) 68%,
+    transparent
+  );
+  box-shadow: 0 0 20px #ff651a9e;
+}
+@supports (width: 1cqw) {
+  .landscape {
+    container-type: size;
+  }
+  .shutter {
+    transform: skewX(atan2(-15cqw, 100cqh));
+  }
+}
+
+/* Instrumentos de desempenho */
+.run {
+  background: radial-gradient(ellipse at 73% 60%, #222629 0, #111518 36%, transparent 67%), #0b0d0e;
+  border-top: 1px solid var(--line);
+}
+.run-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
+  gap: 7vw;
+  padding-block: clamp(56px, 6vw, 100px);
+  align-items: center;
+}
+.run-info {
+  min-width: 0;
+}
+.run-tip {
+  margin-top: 18px;
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.6;
+  color: var(--soft);
+  max-width: 36em;
+}
+.run-cars {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.run-cars button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 26px);
+  position: relative;
+  font-weight: 650;
+  padding: 20px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  color: var(--soft);
+  font-size: clamp(16px, 1.36vw, 26px);
+  letter-spacing: -0.018em;
+}
+.run-cars button:hover,
+.run-cars button[aria-pressed='true'] {
+  color: var(--text);
+}
+.run-cars button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background-color: var(--accent);
+}
+.run-cars button[aria-pressed='true']::after {
+  transform: scaleX(var(--elapsed, 1));
+}
+.run-cars button[aria-pressed='true'] svg,
+.run-cars button[aria-pressed='true'] strong {
+  color: var(--warm);
+}
+.run-cars strong {
+  font-family: var(--display);
+  margin-left: auto;
+  letter-spacing: 0;
+  font-weight: 670;
+  white-space: nowrap;
+}
+.run-cars svg {
+  flex: none;
+  width: clamp(24px, 2.15vw, 38px);
+  height: auto;
+}
+.run-cars button:disabled {
+  cursor: default;
+}
+.run-cars button:disabled svg {
+  display: none;
+}
+.run-cars button:not(:disabled):is(:hover, :focus-visible) svg {
+  color: var(--warm);
+  transform: scale(1.16);
+}
+.cluster {
+  position: relative;
+  width: min(100%, 690px);
+  isolation: isolate;
+  justify-self: center;
+  background: radial-gradient(circle at 50% 55%, #080b0d 0%, #0d0f10 36%, transparent 65%);
+  container-type: inline-size;
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.cluster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse closest-side, #ff6a231f, transparent);
+  opacity: var(--charge, 1);
+}
+.gauge {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.tick-label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: #c4c9cb;
+}
+.meter-fill {
+  filter: drop-shadow(0 0 7px #ff5f2133);
+}
+.needle {
+  filter: drop-shadow(0 0 5px #ff5f21ac);
+}
+.dial-value,
+.elapsed {
+  position: absolute;
+  text-align: center;
+  left: 0;
+  right: 0;
+}
+.dial-value {
+  top: 54%;
+  transform: translateY(-50%);
+  display: grid;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.speed {
+  font:
+    italic 700 21cqw/0.94 Barlow,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+.dial-value span {
+  font-size: 3.3cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--soft);
+}
+.elapsed {
+  font-size: 4.9cqw;
+  bottom: 5%;
+  color: var(--warm);
+}
+@media (max-width: 990px) {
+  .run-layout {
+    gap: 4vw;
+  }
+  .run-cars {
+    margin-top: 24px;
+  }
+  .run-cars button {
+    padding: 16px 0;
+  }
+}
+@media (max-width: 760px) {
+  .run-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .run {
+    background: radial-gradient(ellipse at 50% 68%, #242729, transparent 58%), #0b0d0e;
+  }
+  .cluster {
+    width: min(100%, 430px);
+    align-self: center;
+  }
+  .run-cars button {
+    padding: 14px 0;
+    font-size: clamp(14px, 4.2vw, 18px);
+  }
+  .run-tip {
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .run-cars button svg {
+    transition: transform 0.3s var(--ease);
+  }
+  .cluster.accelerating .meter-fill {
+    filter: drop-shadow(0 0 6px #ff5f216b);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 910px) {
+  #nav {
+    gap: clamp(12px, 2vw, 18px);
+  }
+  #nav a {
+    font-size: 13px;
+  }
+  .top-visit {
+    padding-inline: 11px;
+    gap: 9px;
+  }
+}
+@media (max-width: 400px) {
+  html:not(.js) #nav a {
+    font-size: 12px;
+  }
+  html:not(.js) #nav {
+    gap: 2px;
+  }
+}

@@ -1,0 +1,8 @@
+Options -Indexes
+<FilesMatch "^\.|^README\.md$|\.py$|^modelo\.html$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule "(^|/)\." - [F]
+</IfModule>

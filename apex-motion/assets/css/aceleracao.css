@@ -1,0 +1,220 @@
+/* O ponto de fuga do circuito coincide com o centro do velocímetro. */
+.run {
+  isolation: isolate;
+  overflow: clip;
+}
+.run-info {
+  position: relative;
+  z-index: 1;
+}
+.run .cluster {
+  --rev-base: var(--accent);
+  --rev-light: #ffab56;
+  --rev-dark: #ff4213;
+  background: none;
+}
+.cluster[data-paint='ferrari'] {
+  --rev-base: #ff3434;
+  --rev-light: #ff7861;
+  --rev-dark: #e61722;
+}
+.cluster[data-paint='mclaren'] {
+  --rev-base: #b5daf6;
+  --rev-light: #edf9ff;
+  --rev-dark: #779bc5;
+}
+.gauge #rev stop:first-child {
+  stop-color: var(--rev-light);
+}
+.gauge #rev stop:nth-child(2) {
+  stop-color: var(--rev-base);
+}
+.gauge #rev stop:last-child {
+  stop-color: var(--rev-dark);
+}
+.gauge .needle path:first-child {
+  fill: var(--rev-base);
+}
+.cluster .needle,
+.cluster.accelerating .meter-fill,
+.cluster .shift-lights .lit {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--rev-base) 53%, transparent));
+}
+.run .cluster::before {
+  inset: 0;
+  z-index: -1;
+  opacity: 1;
+  background: radial-gradient(
+    circle 46cqw at 50% 48cqw,
+    #101216 24%,
+    #0a0d0ffb 77%,
+    #101317dd 90%,
+    transparent 100%
+  );
+}
+.circuit {
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+  width: 202%;
+  height: 142%;
+  left: -51%;
+  top: -18%;
+  mask-image:
+    radial-gradient(ellipse at center, black 44%, transparent 74%),
+    linear-gradient(90deg, transparent 17%, black 30%);
+  mask-composite: intersect;
+  opacity: 0.42;
+}
+.cluster .gauge {
+  position: relative;
+}
+.shift-lights {
+  fill: #303337;
+}
+.shift-lights .lit {
+  fill: var(--rev-base);
+}
+.shift-lights .lit:nth-last-child(-n + 2) {
+  fill: var(--rev-light);
+}
+.run .dial-value {
+  top: 47.25cqw;
+}
+.run-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3.8cqw, 20px);
+  margin: -10cqw auto 0;
+  width: 83%;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.run-controls .elapsed {
+  position: static;
+  text-align: right;
+  white-space: nowrap;
+  font-size: clamp(15px, 4.3cqw, 28px);
+  font-weight: 650;
+}
+.run-play {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff70;
+  flex: 0 0 auto;
+}
+.run-play:is(:hover, :focus-visible) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.run-play path {
+  display: none;
+}
+.run-play[data-state='play'] .run-resume,
+.run-play[data-state='pause'] .run-pause,
+.run-play[data-state='replay'] .run-replay {
+  display: block;
+}
+.run-time {
+  min-height: 44px;
+  height: 44px;
+  flex: 1;
+  appearance: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--rev-base) var(--fill), #ffffff46 var(--fill)) center /
+    100% 3px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.run-time::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--rev-base);
+  border: 2px solid var(--text);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--rev-base) 42%, transparent);
+}
+.run-time::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rev-base);
+  border: 2px solid var(--text);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--rev-base) 42%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .circuit {
+    transition: opacity 0.6s var(--ease);
+  }
+  .cluster:is(.accelerating, :has(.run-time:active), :has(.run-time:focus-visible)) .circuit {
+    opacity: 1;
+  }
+  .cluster.finished .shift-lights {
+    animation: rev-lights 580ms var(--ease);
+  }
+  @keyframes rev-lights {
+    from {
+      filter: brightness(2.5) drop-shadow(0 0 8px var(--rev-light));
+    }
+    to {
+      filter: brightness(1);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .run-layout {
+    padding-block: 42px;
+    gap: 14px;
+  }
+  .run .cluster {
+    width: min(100%, 43svh, 425px);
+    min-width: min(100%, 278px);
+  }
+  .circuit {
+    mask-image: radial-gradient(ellipse at center, black 39%, transparent 70%);
+  }
+  .run-controls {
+    width: 91%;
+    margin-top: -8cqw;
+  }
+}
+@media (min-width: 761px) and (max-width: 990px) {
+  .circuit {
+    mask-image:
+      radial-gradient(ellipse at center, black 44%, transparent 74%),
+      linear-gradient(90deg, transparent 21%, black 31%);
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .run-layout {
+    padding-block: 18px;
+    gap: 8px;
+  }
+  .run .heading,
+  .run-tip {
+    margin-top: 8px;
+  }
+  .run-tip {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .run-cars {
+    margin-top: 12px;
+  }
+  .run-cars button {
+    padding: 10px 0;
+  }
+  .run .cluster {
+    width: min(100%, 38svh);
+    min-width: min(100%, 244px);
+  }
+}
