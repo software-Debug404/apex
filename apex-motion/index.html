@@ -8,7 +8,7 @@
     <title>Apex — Esportivos de alta performance</title>
     <meta name="description" content="Explore a seleção de esportivos da Apex. Compare os modelos Porsche, Ferrari e McLaren e planeje sua visita ao showroom.">
     <link rel="icon" href="assets/img/apex.svg" type="image/svg+xml">
-    <link rel="preload" as="image" href="assets/img/porsche.webp" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="assets/img/porsche.avif" fetchpriority="high">
     <link rel="stylesheet" href="assets/css/apex.css">
     <link rel="stylesheet" href="assets/css/movimento.css">
     <link rel="stylesheet" href="assets/css/aceleracao.css">
@@ -43,8 +43,11 @@
         <div class="landscape">
                         <div class="scene current" data-scene="porsche" aria-hidden="false">
                 <div class="lens">
-                    <img width="1672" height="941" draggable="false" src="assets/img/porsche.webp"
-                         fetchpriority="high" alt="Porsche 911 GT3 RS laranja com rodas pretas e asa traseira, diante de montanhas com neblina.">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/porsche.avif">
+                        <img width="1672" height="941" draggable="false" src="assets/img/porsche.webp"
+                             fetchpriority="high" alt="Porsche 911 GT3 RS laranja com rodas pretas e asa traseira, diante de montanhas com neblina.">
+                    </picture>
                         <div class="blueprint" aria-hidden="true">
         <svg class="drawing" viewBox="0 0 1672 941" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <g transform="translate(550 290)">
@@ -140,8 +143,11 @@
             </div>
                         <div class="scene " data-scene="ferrari" aria-hidden="true">
                 <div class="lens">
-                    <img width="1672" height="941" draggable="false" src="assets/img/ferrari.webp"
-                         fetchpriority="low" alt="Ferrari 296 GTB vermelha com pinças de freio amarelas em uma estrada de montanha.">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/ferrari.avif">
+                        <img width="1672" height="941" draggable="false" src="assets/img/ferrari.webp"
+                             fetchpriority="low" alt="Ferrari 296 GTB vermelha com pinças de freio amarelas em uma estrada de montanha.">
+                    </picture>
                         <div class="blueprint" aria-hidden="true">
         <svg class="drawing" viewBox="0 0 1672 941" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <g transform="translate(550 290)">
@@ -225,8 +231,11 @@
             </div>
                         <div class="scene " data-scene="mclaren" aria-hidden="true">
                 <div class="lens">
-                    <img width="1672" height="941" draggable="false" src="assets/img/mclaren.webp"
-                         fetchpriority="low" alt="McLaren 750S prata com rodas grafite em uma estrada à beira-mar.">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/mclaren.avif">
+                        <img width="1672" height="941" draggable="false" src="assets/img/mclaren.webp"
+                             fetchpriority="low" alt="McLaren 750S prata com rodas grafite em uma estrada à beira-mar.">
+                    </picture>
                         <div class="blueprint" aria-hidden="true">
         <svg class="drawing" viewBox="0 0 1672 941" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <g transform="translate(550 290)">
@@ -415,7 +424,10 @@
                         <article>
                 <a class="car" href="#ficha" data-open="ficha" data-modelo="porsche">
                     <div class="frame">
-                        <img src="assets/img/porsche.webp" width="1672" height="941" alt="" loading="lazy">
+                        <picture>
+                            <source type="image/avif" srcset="assets/img/porsche.avif">
+                            <img src="assets/img/porsche.webp" width="1672" height="941" alt="" loading="lazy">
+                        </picture>
                     </div>
                     <div class="car-row">
                         <div>
@@ -430,7 +442,10 @@
                         <article>
                 <a class="car" href="#ficha" data-open="ficha" data-modelo="ferrari">
                     <div class="frame">
-                        <img src="assets/img/ferrari.webp" width="1672" height="941" alt="" loading="lazy">
+                        <picture>
+                            <source type="image/avif" srcset="assets/img/ferrari.avif">
+                            <img src="assets/img/ferrari.webp" width="1672" height="941" alt="" loading="lazy">
+                        </picture>
                     </div>
                     <div class="car-row">
                         <div>
@@ -445,7 +460,10 @@
                         <article>
                 <a class="car" href="#ficha" data-open="ficha" data-modelo="mclaren">
                     <div class="frame">
-                        <img src="assets/img/mclaren.webp" width="1672" height="941" alt="" loading="lazy">
+                        <picture>
+                            <source type="image/avif" srcset="assets/img/mclaren.avif">
+                            <img src="assets/img/mclaren.webp" width="1672" height="941" alt="" loading="lazy">
+                        </picture>
                     </div>
                     <div class="car-row">
                         <div>
@@ -774,7 +792,12 @@
     </div>
 </section>
     <section id="sobre" class="about">
-        <div class="photo"><img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja."></div>
+        <div class="photo">
+            <picture>
+                <source type="image/avif" srcset="assets/img/cockpit.avif">
+                <img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja.">
+            </picture>
+        </div>
         <div class="about-copy">
             <p class="label">A Apex</p>
             <h2 class="heading">A escolha começa ao volante.</h2>
@@ -823,7 +846,10 @@
             <article class="detail" data-detail="porsche" >
             <div class="detail-scroll">
                 <div class="detail-head">
-                    <img loading="lazy" width="1672" height="941" src="assets/img/porsche.webp" alt="Porsche 911 GT3 RS laranja com rodas pretas e asa traseira, diante de montanhas com neblina.">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/porsche.avif">
+                        <img loading="lazy" width="1672" height="941" src="assets/img/porsche.webp" alt="Porsche 911 GT3 RS laranja com rodas pretas e asa traseira, diante de montanhas com neblina.">
+                    </picture>
                     <div>
                         <p class="label">Porsche</p>
                         <h2 id="nome-porsche">911 GT3 RS</h2>
@@ -854,7 +880,10 @@
             <article class="detail" data-detail="ferrari" hidden>
             <div class="detail-scroll">
                 <div class="detail-head">
-                    <img loading="lazy" width="1672" height="941" src="assets/img/ferrari.webp" alt="Ferrari 296 GTB vermelha com pinças de freio amarelas em uma estrada de montanha.">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/ferrari.avif">
+                        <img loading="lazy" width="1672" height="941" src="assets/img/ferrari.webp" alt="Ferrari 296 GTB vermelha com pinças de freio amarelas em uma estrada de montanha.">
+                    </picture>
                     <div>
                         <p class="label">Ferrari</p>
                         <h2 id="nome-ferrari">296 GTB</h2>
@@ -885,7 +914,10 @@
             <article class="detail" data-detail="mclaren" hidden>
             <div class="detail-scroll">
                 <div class="detail-head">
-                    <img loading="lazy" width="1672" height="941" src="assets/img/mclaren.webp" alt="McLaren 750S prata com rodas grafite em uma estrada à beira-mar.">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/mclaren.avif">
+                        <img loading="lazy" width="1672" height="941" src="assets/img/mclaren.webp" alt="McLaren 750S prata com rodas grafite em uma estrada à beira-mar.">
+                    </picture>
                     <div>
                         <p class="label">McLaren</p>
                         <h2 id="nome-mclaren">750S</h2>

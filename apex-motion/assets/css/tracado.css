@@ -348,11 +348,11 @@
   .has-trace.shifted .scene.current.exposing .lens {
     animation: chase 1.75s var(--ease) backwards;
   }
-  .has-trace .current img:not(.unavailable) ~ .beam {
+  .has-trace .current picture:not(:has(.unavailable)) ~ .beam {
     animation-delay: 1.88s;
     animation-duration: 1.5s;
   }
-  .has-trace.shifted .current img:not(.unavailable) ~ .beam {
+  .has-trace.shifted .current picture:not(:has(.unavailable)) ~ .beam {
     animation-delay: 1.05s;
     animation-duration: 1.15s;
   }

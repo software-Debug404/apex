@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e10">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline' data:; script-src 'unsafe-inline' data:; frame-src about: 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; font-src data:; style-src 'unsafe-inline' data:; script-src 'unsafe-inline' data:; frame-src about: 'self'; form-action 'none'">
+  <script>if (matchMedia('(max-width:760px), (orientation:portrait)').matches) document.documentElement.dataset.modo='celular';</script>
   <link rel="icon" href="@logo@">
   <title>Apex · Comparar versões</title>
-  <style>
+  <style id="estilos-apex">
     @font-face{font-family:Manrope;src:url("@manrope@");font-weight:400 800}
     @font-face{font-family:Archivo;src:url("@archivo@");font-weight:600 900;font-stretch:100% 125%}
     @font-face{font-family:Barlow;src:url("@barlow@");font-weight:700;font-style:italic}
@@ -16,7 +17,7 @@
     :root{
       --ink:#0a0c0e;--panel:#15191c;--white:#f7f7f7;--fog:#b3b9bf;--line:#ffffff26;
       --accent:#ff641f;--warm:#ff844d;--pad:clamp(16px,3.1vw,80px);--gap:clamp(10px,1.4vw,32px);
-      --w:1280;--h:800;--n:3;--reserva:354px;--ease:cubic-bezier(.2,.78,.23,1);
+      --w:1280;--h:800;--n:@quantidade@;--reserva:354px;--ease:cubic-bezier(.2,.78,.23,1);
       color-scheme:dark
     }
     :root[data-modo=celular]{--w:390;--h:844;--gap:clamp(14px,4vw,80px);--reserva:352px}
@@ -210,13 +211,11 @@
   </template>
   <script>
     'use strict';
-    const paginas = @dados@;
-    @carregador@
     const versoes = [
       ['Original', 'Composição, fotografia e troca de modelos.'],
       ['Frontend', 'Faróis, indicadores animados e velocímetro.'],
       ['Motion', 'Do desenho à foto, com controle da arrancada.']
-    ];
+    ].slice(0,@quantidade@);
     const raiz = document.documentElement;
     const painel = document.querySelector('.painel');
     const botoes = document.querySelectorAll('nav button, .modos button');
@@ -227,7 +226,7 @@
     let progresso, retomada, aberta;
     let geracao = 0;
     let etapa = 'inicio';
-    const quadros = paginas.map((_,i)=>{
+    const quadros = versoes.map((_,i)=>{
       const coluna = document.querySelector('#coluna').content.firstElementChild.cloneNode(true);
       coluna.querySelector('h2 b').textContent = String(i+1).padStart(2,'0');
       coluna.querySelector('h2 span').textContent = versoes[i][0];
@@ -249,7 +248,14 @@
       ajustar();
       return iframe;
     });
-    raiz.style.setProperty('--n',quadros.length);
+    // Reserve o espaço das vitrines antes de receber as imagens incorporadas.
+    for(const b of [...botoes,...painel.querySelectorAll('button')]) b.disabled=true;
+    for(const b of modos) b.setAttribute('aria-pressed',b.dataset.modo===raiz.dataset.modo);
+  </script>
+  <script>
+    'use strict';
+    const paginas = @dados@;
+    @carregador@
     const documentos = () => quadros.map(q=>q.contentDocument);
     const selecionado = doc => doc.querySelector('.scene.current').dataset.scene;
     const destino = (doc,id) => {
@@ -285,7 +291,6 @@
       raiz.dataset.modo = modo;
       modos.forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modo));
     }
-    if(matchMedia('(max-width:760px), (orientation:portrait)').matches) trocarModo('celular');
     modos.forEach(b=>b.onclick=()=>{
       parar();
       redimensionar(quadros,()=>trocarModo(b.dataset.modo));

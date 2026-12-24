@@ -14,7 +14,10 @@ function fechar(string $destino): void { ?>
         <article class="detail" data-detail="<?= $id ?>" <?= $id === $ativo ? '' : 'hidden' ?>>
             <div class="detail-scroll">
                 <div class="detail-head">
-                    <img loading="lazy" width="1672" height="941" src="assets/img/<?= $id ?>.webp" alt="<?= h($carro['alt']) ?>">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/<?= $id ?>.avif">
+                        <img loading="lazy" width="1672" height="941" src="assets/img/<?= $id ?>.webp" alt="<?= h($carro['alt']) ?>">
+                    </picture>
                     <div>
                         <p class="label"><?= $carro['marca'] ?></p>
                         <h2 id="nome-<?= $id ?>"><?= $carro['modelo'] ?></h2>

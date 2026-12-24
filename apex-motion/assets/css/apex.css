@@ -100,6 +100,9 @@ summary {
   color: var(--ink);
   background: #ff8751;
 }
+picture {
+  display: contents;
+}
 img {
   display: block;
   max-width: 100%;

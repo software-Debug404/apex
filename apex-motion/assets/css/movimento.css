@@ -205,7 +205,7 @@
   .scene.current .lens:has(img.unavailable) {
     animation: none;
   }
-  .current img:not(.unavailable) ~ .beam {
+  .current picture:not(:has(.unavailable)) ~ .beam {
     display: block;
     position: absolute;
     top: var(--y);

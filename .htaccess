@@ -6,3 +6,18 @@ Options -Indexes
   RewriteEngine On
   RewriteRule "(^|/)\." - [F]
 </IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+</IfModule>
+
+# Os mesmos nomes são usados novamente a cada exportação.
+<IfModule mod_headers.c>
+  <FilesMatch "^(?:index|comparar)\.html$">
+    Header setifempty Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|svg|woff2)$">
+    Header setifempty Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>

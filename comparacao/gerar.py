@@ -10,17 +10,22 @@ RAIZ = Path(__file__).resolve().parents[1]
 VERSOES = ('apex-original', 'apex-frontend', 'apex-motion')
 CAPA = {'logo': 'img/apex.svg', 'archivo': 'fonts/archivo.woff2',
         'manrope': 'fonts/manrope.woff2', 'barlow': 'fonts/barlowcondensed.woff2'}
-TIPOS = {'.webp': 'image/webp', '.svg': 'image/svg+xml',
+TIPOS = {'.avif': 'image/avif', '.svg': 'image/svg+xml',
          '.woff2': 'font/woff2', '.js': 'text/javascript'}
 
-# Os scripts continuam como arquivos defer na ordem da página. O navegador
-# recebe os mesmos endereços data: nas três vitrines, mesmo em file://.
+# Os AVIF e os scripts ficam no HTML. Guarde apenas o caminho dos WebP de
+# reserva para não duplicar o peso das fotos nas vitrines incorporadas.
 CARREGADOR = r"""
 const pagina = (() => {
+  const fontes = document.getElementById('estilos-apex').textContent.match(/data:font\/woff2;base64,[A-Za-z0-9+/=]+/g);
   const arquivos = @arquivos@;
   const resolver = texto => texto.replace(/@@apex-(\d+)@@/g, (_, i) => arquivos[i]);
   arquivos.forEach((item, i) => {
-    if (Array.isArray(item)) {
+    if (Number.isInteger(item.fonte)) {
+      arquivos[i] = fontes[item.fonte];
+    } else if (item.webp) {
+      arquivos[i] = new URL(item.webp, document.baseURI).href.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+    } else if (Array.isArray(item)) {
       const css = resolver(item[0]);
       arquivos[i] = 'data:text/css;charset=utf-8,' + encodeURIComponent(css).replaceAll("'", '%27');
     }
@@ -55,7 +60,9 @@ def vitrine(pasta, arquivos):
         if partes.scheme or partes.netloc or not partes.path:
             raise ValueError(f'Recurso não local em {pasta.name}: {url}')
         arquivo = local(assets, origem / unquote(partes.path))
-        if arquivo.suffix == '.css':
+        if arquivo.suffix == '.webp':
+            dado = arquivo.relative_to(pasta).as_posix()
+        elif arquivo.suffix == '.css':
             # Registre as fontes e imagens antes do CSS que precisa delas.
             css = arquivo.read_text(encoding='utf-8')
 
@@ -76,11 +83,11 @@ def vitrine(pasta, arquivos):
     # Somente os elementos que carregam arquivos. Âncoras, créditos e links
     # dos fabricantes permanecem no documento de cada versão.
     def incorporar(tag):
-        return re.sub(r"""(\s(?:href|src)\s*=\s*)(['"])(.*?)\2""",
+        return re.sub(r"""(\s(?:href|src|srcset)\s*=\s*)(['"])(.*?)\2""",
                       lambda m: m[1] + m[2] + recurso(m[3], pasta) + m[2], tag[0])
 
     html = local(pasta, pasta / 'index.html').read_text(encoding='utf-8')
-    html = re.sub(r'<(?:link|script|img)\b[^>]*>', incorporar, html)
+    html = re.sub(r'<(?:link|script|source|img)\b[^>]*>', incorporar, html)
     return html.replace('<head>', '<head><base href="about:srcdoc">', 1)
 
 
@@ -92,9 +99,20 @@ def gerar(modelo, pastas):
                             for fonte in sorted((pasta / 'assets/fonts').glob('*-LICENSE.txt')))
     capa = pastas[0] / 'assets'
     campos = {chave: uri(local(capa, capa / nome)) for chave, nome in CAPA.items()}
+    # A capa já declara as mesmas três fontes em @font-face.
+    fontes = {campos[chave]: i for i, chave in enumerate(re.findall(r'@(archivo|manrope|barlow)@', modelo))}
+    recursos = []
+    for item in arquivos:
+        if item in fontes:
+            recursos.append({'fonte': fontes[item]})
+        elif isinstance(item, str) and item.endswith('.webp'):
+            recursos.append({'webp': item})
+        else:
+            recursos.append(item)
+    campos['quantidade'] = str(len(pastas))
     campos['dados'] = serializar(paginas)
-    campos['carregador'] = CARREGADOR.strip().replace('@arquivos@', serializar(list(arquivos)))
-    resultado = re.sub(r'@(logo|archivo|manrope|barlow|dados|carregador)@',
+    campos['carregador'] = CARREGADOR.strip().replace('@arquivos@', serializar(recursos))
+    resultado = re.sub(r'@(logo|archivo|manrope|barlow|quantidade|dados|carregador)@',
                        lambda m: campos[m[1]], modelo)
     avisos = '<script type="application/json" id="licencas-fontes">' + serializar(list(licencas))
     return resultado.replace('</body>', avisos + '</script>\n</body>', 1)

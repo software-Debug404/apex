@@ -28,7 +28,7 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'desempenho' => 'Desemp
     <title>Apex — Esportivos de alta performance</title>
     <meta name="description" content="Explore a seleção de esportivos da Apex. Compare os modelos Porsche, Ferrari e McLaren e planeje sua visita ao showroom.">
     <link rel="icon" href="assets/img/apex.svg" type="image/svg+xml">
-    <link rel="preload" as="image" href="assets/img/<?= $ativo ?>.webp" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="assets/img/<?= $ativo ?>.avif" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/apex.css?v=<?= filemtime(__DIR__.'/assets/css/apex.css') ?>">
     <link rel="stylesheet" href="assets/css/movimento.css?v=<?= filemtime(__DIR__.'/assets/css/movimento.css') ?>">
@@ -60,8 +60,11 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'desempenho' => 'Desemp
             <?php foreach ($carros as $id => $carro): ?>
             <div class="scene <?= $id === $ativo ? 'current' : '' ?>" data-scene="<?= $id ?>" aria-hidden="<?= $id !== $ativo ? 'true' : 'false' ?>">
                 <div class="lens">
-                    <img width="1672" height="941" draggable="false" src="assets/img/<?= $id ?>.webp"
-                         fetchpriority="<?= $id === $ativo ? 'high' : 'low' ?>" alt="<?= h($carro['alt']) ?>">
+                    <picture>
+                        <source type="image/avif" srcset="assets/img/<?= $id ?>.avif">
+                        <img width="1672" height="941" draggable="false" src="assets/img/<?= $id ?>.webp"
+                             fetchpriority="<?= $id === $ativo ? 'high' : 'low' ?>" alt="<?= h($carro['alt']) ?>">
+                    </picture>
                     <?php tracado($id); ?>
                     <div class="plotter" hidden>
                         <input type="range" min="0" max="100" value="43" aria-label="Revelar a foto do <?= h($carro['marca'].' '.$carro['modelo']) ?> sobre o desenho">
@@ -134,7 +137,10 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'desempenho' => 'Desemp
             <article>
                 <a class="car" href="?ficha=<?= $id ?>#ficha" data-open="ficha" data-modelo="<?= $id ?>">
                     <div class="frame">
-                        <img src="assets/img/<?= $id ?>.webp" width="1672" height="941" alt="" loading="lazy">
+                        <picture>
+                            <source type="image/avif" srcset="assets/img/<?= $id ?>.avif">
+                            <img src="assets/img/<?= $id ?>.webp" width="1672" height="941" alt="" loading="lazy">
+                        </picture>
                     </div>
                     <div class="car-row">
                         <div>
@@ -151,7 +157,12 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'desempenho' => 'Desemp
     </section>
     <?php require __DIR__ . '/desempenho.php'; ?>
     <section id="sobre" class="about">
-        <div class="photo"><img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja."></div>
+        <div class="photo">
+            <picture>
+                <source type="image/avif" srcset="assets/img/cockpit.avif">
+                <img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja.">
+            </picture>
+        </div>
         <div class="about-copy">
             <p class="label">A Apex</p>
             <h2 class="heading">A escolha começa ao volante.</h2>

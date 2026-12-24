@@ -13,7 +13,7 @@
 3. Alterne entre **Computador** e **Celular**. Clique em **Ampliar** para explorar uma versão. Use **Voltar à comparação** ou **Esc** para retornar.
 4. Use os controles inferiores para repetir a mesma ação em todas as colunas. Também dá para interagir com cada vitrine separadamente.
 
-O comparador funciona offline com JavaScript habilitado. Para ver apenas as duas primeiras versões, abra [Original e Frontend](apex-frontend/comparar.html).
+O comparador funciona offline com JavaScript habilitado. Em navegadores com suporte a AVIF, as fotos vêm incorporadas no próprio HTML. Para navegadores que usam WebP, preserve também a pasta `assets/img/` junto de cada `comparar.html`. Para ver apenas as duas primeiras versões, abra [Original e Frontend](apex-frontend/comparar.html).
 
 ## Da composição ao movimento
 
@@ -39,7 +39,7 @@ Os tempos finais seguem as fichas dos fabricantes. As velocidades intermediária
 
 ## Código e manutenção
 
-Cada pasta inclui a implementação em PHP e uma versão estática que abre pelo próprio `index.html`. Veja os guias de [Original](apex-original/README.md), [Frontend](apex-frontend/README.md) e [Motion](apex-motion/README.md). Os estilos, scripts, imagens WebP e fontes WOFF2 ficam em cada pasta para que as versões possam ser usadas separadamente.
+Cada pasta inclui a implementação em PHP e uma versão estática que abre pelo próprio `index.html`. Veja os guias de [Original](apex-original/README.md), [Frontend](apex-frontend/README.md) e [Motion](apex-motion/README.md). Os estilos, scripts, imagens AVIF e WebP e fontes WOFF2 ficam em cada pasta para que as versões possam ser usadas separadamente.
 
 Para executar as páginas PHP, abra um terminal na raiz do projeto com PHP 8.4 disponível e use o servidor local de desenvolvimento.
 
@@ -49,9 +49,9 @@ php -S 127.0.0.1:8080
 
 Abra o [comparador](http://127.0.0.1:8080/), a [Original](http://127.0.0.1:8080/apex-original/index.php), a [Frontend](http://127.0.0.1:8080/apex-frontend/index.php) ou a [Motion](http://127.0.0.1:8080/apex-motion/index.php). A navegação por links e o agendamento de demonstração também funcionam sem JavaScript na versão PHP.
 
-### Atualizar as cópias offline
+### Regenerar as páginas e os comparadores
 
-Edite as fontes em PHP, CSS e JavaScript. Depois, na raiz do repositório, execute os dois comandos com Python 3 e PHP 8.4. No Windows, use `py -3` no lugar de `python3`.
+Edite as fontes em PHP, CSS e JavaScript. Ao trocar uma foto, atualize os arquivos `.avif` e `.webp` de mesmo nome e dimensões nas três versões. Depois, na raiz do repositório, execute os dois comandos com Python 3 e PHP 8.4. No Windows, use `py -3` no lugar de `python3`.
 
 ```sh
 python3 comparacao/exportar.py
@@ -59,6 +59,22 @@ python3 comparacao/gerar.py
 ```
 
 O [exportador](comparacao/exportar.py) renderiza as três páginas e incorpora a [geração local do calendário](comparacao/offline.js). Ele também aceita `--php CAMINHO` ou `--container NOME` para um contêiner Linux em execução com PHP, tar e sh. O [gerador](comparacao/gerar.py) reúne as páginas no [modelo do comparador](comparacao/modelo.html), inclui os recursos compartilhados e grava os dois arquivos `comparar.html`.
+
+### Publicar o comparador em `/apex/`
+
+1. Depois de regenerar as páginas, abra `apex-motion/comparar.html` e teste **Próximo carro**, **Abrir ficha** e **Ampliar**.
+2. Faça uma cópia da versão publicada. Envie somente os cinco arquivos da tabela para a pasta pública `apex/`. Crie as subpastas caso ainda não existam.
+3. Confira a URL pública em uma janela privada. O comparador publicado é estático e mantém as imagens AVIF, as fontes e os scripts dentro do HTML. Os quatro WebP atendem navegadores sem AVIF.
+
+| Arquivo de origem | Destino público |
+| --- | --- |
+| `apex-motion/comparar.html` | `apex/index.html` |
+| `apex-motion/assets/img/porsche.webp` | `apex/assets/img/porsche.webp` |
+| `apex-motion/assets/img/ferrari.webp` | `apex/assets/img/ferrari.webp` |
+| `apex-motion/assets/img/mclaren.webp` | `apex/assets/img/mclaren.webp` |
+| `apex-motion/assets/img/cockpit.webp` | `apex/assets/img/cockpit.webp` |
+
+Renomeie apenas a cópia enviada. O `index.html` da raiz do repositório redireciona para a estrutura de desenvolvimento. Preserve a configuração da hospedagem e mantenha o repositório, os geradores, os fontes PHP e as cópias de segurança fora da pasta pública. Se o provedor oferecer ajustes de cache, use revalidação no HTML e cache curto nas fotos, pois seus nomes se repetem a cada atualização.
 
 ### Sobre a demonstração
 

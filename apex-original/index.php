@@ -27,7 +27,7 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'sobre' => 'A Apex', 'd
     <title>Apex — Esportivos de alta performance</title>
     <meta name="description" content="Explore a seleção de esportivos da Apex. Compare os modelos Porsche, Ferrari e McLaren e planeje sua visita ao showroom.">
     <link rel="icon" href="assets/img/apex.svg" type="image/svg+xml">
-    <link rel="preload" as="image" href="assets/img/<?= $ativo ?>.webp" fetchpriority="high">
+    <link rel="preload" as="image" type="image/avif" href="assets/img/<?= $ativo ?>.avif" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo.woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/apex.css?v=<?= filemtime(__DIR__.'/assets/css/apex.css') ?>">
     <script src="assets/js/apex.js?v=<?= filemtime(__DIR__.'/assets/js/apex.js') ?>" defer></script>
@@ -53,8 +53,11 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'sobre' => 'A Apex', 'd
         <div class="landscape">
             <?php foreach ($carros as $id => $carro): ?>
             <div class="scene <?= $id === $ativo ? 'current' : '' ?>" data-scene="<?= $id ?>" aria-hidden="<?= $id !== $ativo ? 'true' : 'false' ?>">
-                <img width="1672" height="941" draggable="false" src="assets/img/<?= $id ?>.webp"
-                     fetchpriority="<?= $id === $ativo ? 'high' : 'low' ?>" alt="<?= h($carro['alt']) ?>">
+                <picture>
+                    <source type="image/avif" srcset="assets/img/<?= $id ?>.avif">
+                    <img width="1672" height="941" draggable="false" src="assets/img/<?= $id ?>.webp"
+                         fetchpriority="<?= $id === $ativo ? 'high' : 'low' ?>" alt="<?= h($carro['alt']) ?>">
+                </picture>
             </div>
             <?php endforeach; ?>
         </div>
@@ -98,7 +101,10 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'sobre' => 'A Apex', 'd
             <article>
                 <a class="car" href="?ficha=<?= $id ?>#ficha" data-open="ficha" data-modelo="<?= $id ?>">
                     <div class="frame">
-                        <img src="assets/img/<?= $id ?>.webp" width="1672" height="941" alt="" loading="lazy">
+                        <picture>
+                            <source type="image/avif" srcset="assets/img/<?= $id ?>.avif">
+                            <img src="assets/img/<?= $id ?>.webp" width="1672" height="941" alt="" loading="lazy">
+                        </picture>
                     </div>
                     <div class="car-row">
                         <div>
@@ -114,7 +120,12 @@ $links = ['inicio' => 'Início', 'estoque' => 'Estoque', 'sobre' => 'A Apex', 'd
         </div>
     </section>
     <section id="sobre" class="about">
-        <div class="photo"><img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja."></div>
+        <div class="photo">
+            <picture>
+                <source type="image/avif" srcset="assets/img/cockpit.avif">
+                <img src="assets/img/cockpit.webp" width="1536" height="1024" loading="lazy" alt="Detalhe do volante de um Porsche com revestimento escuro e costura laranja.">
+            </picture>
+        </div>
         <div class="about-copy">
             <p class="label">A Apex</p>
             <h2 class="heading">A escolha começa ao volante.</h2>
