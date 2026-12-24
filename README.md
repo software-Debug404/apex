@@ -2,13 +2,13 @@
 
 **Três versões da mesma concessionária fictícia, lado a lado.** Escolha um Porsche, uma Ferrari ou um McLaren e compare como cada interface apresenta o carro, abre a ficha e mostra a aceleração.
 
-[**Baixar o comparador em HTML**](https://github.com/software-Debug404/apex/raw/refs/heads/main/apex-motion/comparar.html) · [**Baixar o projeto completo em ZIP**](https://github.com/software-Debug404/apex/archive/refs/heads/main.zip) · [Ver o vídeo de 24 segundos](docs/apex-tres-versoes.mp4)
+[**Baixar o projeto completo em ZIP**](https://github.com/software-Debug404/apex/archive/refs/heads/main.zip) · [Ver o vídeo de 24 segundos](docs/apex-tres-versoes.mp4) · [Arquivo HTML do comparador](apex-motion/comparar.html)
 
 ![Abertura da Apex em três colunas. À esquerda e no centro, o Porsche laranja. À direita, o desenho da carroceria antes de revelar a fotografia.](docs/apex-tres-versoes.jpg)
 
 ## Como comparar
 
-1. Baixe [comparar.html](apex-motion/comparar.html) pelo botão **Download raw file** do GitHub e abra o arquivo no navegador. Ele inclui as três páginas, as imagens, as fontes e os scripts. Se preferir o ZIP, extraia-o e abra o **index.html** da raiz.
+1. Extraia o ZIP e abra o **index.html** da raiz no navegador. Se preferir um único arquivo, acesse [comparar.html](apex-motion/comparar.html) e clique em **Download raw file** no GitHub. O arquivo inclui as três páginas, as imagens, as fontes e os scripts.
 2. Clique em **Ver sequência**. Em 24 segundos, o comparador apresenta os três esportivos, percorre o estoque, abre a ficha e mostra os tempos de 0 a 100 km/h. Pressione **Esc** para interromper.
 3. Alterne entre **Computador** e **Celular**. Clique em **Ampliar** para explorar uma versão. Use **Voltar à comparação** ou **Esc** para retornar.
 4. Use os controles inferiores para repetir a mesma ação em todas as colunas. Também dá para interagir com cada vitrine separadamente.
