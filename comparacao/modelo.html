@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e10">
+  <meta name="description" content="Compare as versões Original, Frontend e Motion da Apex, uma concessionária fictícia. Veja os esportivos, explore as fichas e teste a aceleração em sincronia.">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; font-src data:; style-src 'unsafe-inline' data:; script-src 'unsafe-inline' data:; frame-src about: 'self'; form-action 'none'">
+  @metas@
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; font-src data: 'self'; style-src 'unsafe-inline' data:; script-src 'unsafe-inline' data:; frame-src about: 'self'; form-action 'none'">
   <script>if (matchMedia('(max-width:760px), (orientation:portrait)').matches) document.documentElement.dataset.modo='celular';</script>
   <link rel="icon" href="@logo@">
-  <title>Apex · Comparar versões</title>
+  <title>Apex · Comparar versões da vitrine de esportivos</title>
   <style id="estilos-apex">
-    @font-face{font-family:Manrope;src:url("@manrope@");font-weight:400 800}
-    @font-face{font-family:Archivo;src:url("@archivo@");font-weight:600 900;font-stretch:100% 125%}
-    @font-face{font-family:Barlow;src:url("@barlow@");font-weight:700;font-style:italic}
+    @font-face{font-family:Manrope;font-display:swap;src:url("@manrope@");font-weight:400 800}
+    @font-face{font-family:Archivo;font-display:swap;src:url("@archivo@");font-weight:600 900;font-stretch:100% 125%}
+    @font-face{font-family:Barlow;font-display:swap;src:url("@barlow@");font-weight:700;font-style:italic}
     *{box-sizing:border-box}
     :root{
       --ink:#0a0c0e;--panel:#15191c;--white:#f7f7f7;--fog:#b3b9bf;--line:#ffffff26;
@@ -33,7 +35,7 @@
     svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
     header{position:relative;width:100%;gap:22px;padding:clamp(15px,2.6vh,31px) 0;border-bottom:1px solid var(--line)}
     .marca{gap:9px;font:900 27px/1 Archivo,sans-serif;letter-spacing:-.04em;font-stretch:125%}
-    .marca img{width:40px}
+    .marca img{width:40px;height:auto}
     .marca span{transform:skewX(-12deg)}
     h1{letter-spacing:-.02em;font-size:16px;font-weight:600;color:#d0d4d8;padding-left:22px;border-left:1px solid var(--line)}
     .modos{margin-left:auto;gap:2px;background:#13171a;border-radius:8px;padding:4px}
@@ -158,7 +160,7 @@
 <body>
   <main>
     <header>
-      <div class="marca"><img alt="" src="@logo@"><span>APEX</span></div>
+      <div class="marca"><img alt="" width="58" height="38" src="@logo@"><span>APEX</span></div>
       <h1>Comparar versões</h1>
       <div class="modos" role="group" aria-label="Tamanho das páginas">
         <button data-modo="computador" aria-pressed="true" aria-label="Computador" title="Computador"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><span>Computador</span></button>
@@ -248,7 +250,7 @@
       ajustar();
       return iframe;
     });
-    // Reserve o espaço das vitrines antes de receber as imagens incorporadas.
+    // Reserve o espaço das vitrines antes de carregar as imagens.
     for(const b of [...botoes,...painel.querySelectorAll('button')]) b.disabled=true;
     for(const b of modos) b.setAttribute('aria-pressed',b.dataset.modo===raiz.dataset.modo);
   </script>
@@ -355,7 +357,7 @@
             if(iniciar && sessao) agendar();
           }
         };
-        quadro.srcdoc=pagina(i);
+        quadro.@atributo@=pagina(i);
       });
     }
 

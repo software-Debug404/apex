@@ -1,4 +1,5 @@
-"""Monta os dois comparadores autônomos a partir dos index.html de exportar.py."""
+"""Monta os comparadores offline ou a versão para hospedagem a partir de exportar.py."""
+import argparse
 import base64
 import json
 import re
@@ -91,6 +92,10 @@ def vitrine(pasta, arquivos):
     return html.replace('<head>', '<head><base href="about:srcdoc">', 1)
 
 
+def preencher(modelo, campos):
+    return re.sub(r'@([a-z]+)@', lambda m: campos[m[1]], modelo)
+
+
 def gerar(modelo, pastas):
     arquivos = {}
     paginas = [vitrine(pasta, arquivos) for pasta in pastas]
@@ -112,17 +117,92 @@ def gerar(modelo, pastas):
     campos['quantidade'] = str(len(pastas))
     campos['dados'] = serializar(paginas)
     campos['carregador'] = CARREGADOR.strip().replace('@arquivos@', serializar(recursos))
-    resultado = re.sub(r'@(logo|archivo|manrope|barlow|quantidade|dados|carregador)@',
-                       lambda m: campos[m[1]], modelo)
+    campos['metas'] = ''
+    campos['atributo'] = 'srcdoc'
+    resultado = preencher(modelo, campos)
     avisos = '<script type="application/json" id="licencas-fontes">' + serializar(list(licencas))
     return resultado.replace('</body>', avisos + '</script>\n</body>', 1)
 
 
+def vitrine_web(pasta, nome, arquivos):
+    """Agrupa por versão os estilos e os scripts, na ordem do HTML exportado."""
+    assets = pasta / 'assets'
+    html = local(pasta, pasta / 'index.html').read_text(encoding='utf-8')
+    for tipo, padrao in (
+        ('css', r'<link rel="stylesheet" href="assets/(css/[\w-]+\.css)">'),
+        ('js', r'<script src="assets/(js/[\w-]+\.js)" defer></script>'),
+    ):
+        urls = re.findall(padrao, html)
+        if not urls:
+            raise ValueError(f'Faltam referências de {tipo} em {pasta.name}.')
+        caminho = f'{tipo}/{nome}.{tipo}'
+        blocos = [local(assets, assets / url).read_bytes() for url in urls]
+        if tipo == 'css':
+            # O quadro deve ter seu layout já na primeira pintura. Uma folha externa
+            # pode chegar depois de o iframe ter mostrado a vitrine sem estilos.
+            css = b'\n'.join(blocos).decode('utf-8')
+            if '</style' in css.lower() or '@import' in css.lower():
+                raise ValueError(f'Confira a folha de estilos de {pasta.name}.')
+            css = re.sub(r"""(url\(\s*['"]?)\.\./""", r'\1', css)
+            html = re.sub(padrao, lambda m: '<style>\n' + css + '\n</style>'
+                          if m[1] == urls[0] else '', html)
+        else:
+            arquivos[caminho] = b'\n;\n'.join(blocos)
+            html = re.sub(padrao, lambda m: m[0].replace('assets/' + m[1], caminho)
+                          if m[1] == urls[0] else '', html)
+    html = html.replace('assets/img/', 'img/')
+    if 'assets/' in html:
+        raise ValueError(f'Recurso sem destino na publicação de {pasta.name}.')
+    imagens = re.findall(r'"(img/[\w-]+\.(?:svg|avif|webp))"', html)
+    licencas = [url.replace('.woff2', '-LICENSE.txt') for url in CAPA.values() if url.endswith('.woff2')]
+    for caminho in sorted(set(imagens + licencas + list(CAPA.values()))):
+        conteudo = local(assets, assets / caminho).read_bytes()
+        if arquivos.setdefault(caminho, conteudo) != conteudo:
+            raise ValueError(f'Use o mesmo arquivo nas três vitrines: {caminho}')
+    arquivos[nome + '.html'] = html.encode('utf-8')
+    return 'assets/' + nome + '.html'
+
+
+def publicar(modelo, pastas, destino):
+    """Gera somente os recursos públicos. Cada iframe usa URLs relativas à sua pasta."""
+    if destino.exists() and (not destino.is_dir() or any(destino.iterdir())):
+        raise ValueError('Use uma pasta de publicação nova ou vazia.')
+    arquivos = {}
+    paginas = [vitrine_web(pasta, pasta.name.split('-')[-1], arquivos) for pasta in pastas]
+    campos = {chave: 'assets/' + nome for chave, nome in CAPA.items()}
+    campos['quantidade'] = str(len(paginas))
+    campos['dados'] = serializar(paginas)
+    campos['carregador'] = 'const pagina = indice => paginas[indice];'
+    campos['atributo'] = 'src'
+    campos['metas'] = """<link rel="canonical" href="https://cowboydev.com.br/apex/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Apex · Comparar versões da vitrine de esportivos">
+  <meta property="og:description" content="Explore três versões da Apex e compare as animações de Porsche, Ferrari e McLaren lado a lado.">
+  <meta property="og:url" content="https://cowboydev.com.br/apex/">
+  <meta property="og:image" content="https://cowboydev.com.br/apex/assets/img/porsche.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope.woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" href="assets/img/porsche.avif" fetchpriority="high">"""
+    for caminho, dados in arquivos.items():
+        alvo = destino / 'assets' / caminho
+        alvo.parent.mkdir(exist_ok=True, parents=True)
+        alvo.write_bytes(dados)
+    (destino / 'index.html').write_bytes(preencher(modelo, campos).encode('utf-8'))
+    print(f'Publicação da Apex gerada em {destino} ({len(arquivos) + 1} arquivos).')
+
+
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--publicar', type=Path, metavar='PASTA',
+                     help='Gerar a versão web em uma pasta vazia, sem alterar os comparadores offline.')
+    opcoes = cli.parse_args()
     modelo = Path(__file__).with_name('modelo.html').read_text(encoding='utf-8')
     if any(slot not in modelo for slot in ('@dados@', '@carregador@', '</body>')):
         raise ValueError('Faltam os espaços para os dados, o carregador ou os créditos.')
     pastas = [RAIZ / nome for nome in VERSOES]
+    if opcoes.publicar:
+        publicar(modelo, pastas, opcoes.publicar)
+        return
     for n in (2, 3):
         destino = pastas[n - 1] / 'comparar.html'
         if destino.resolve() != destino:

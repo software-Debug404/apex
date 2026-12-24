@@ -62,19 +62,16 @@ O [exportador](comparacao/exportar.py) renderiza as três páginas e incorpora a
 
 ### Publicar o comparador em `/apex/`
 
-1. Depois de regenerar as páginas, abra `apex-motion/comparar.html` e teste **Próximo carro**, **Abrir ficha** e **Ampliar**.
-2. Faça uma cópia da versão publicada. Envie somente os cinco arquivos da tabela para a pasta pública `apex/`. Crie as subpastas caso ainda não existam.
-3. Confira a URL pública em uma janela privada. O comparador publicado é estático e mantém as imagens AVIF, as fontes e os scripts dentro do HTML. Os quatro WebP atendem navegadores sem AVIF.
+Depois de regenerar as páginas, use o comando abaixo para criar a versão web em uma pasta nova ou vazia, fora do repositório.
 
-| Arquivo de origem | Destino público |
-| --- | --- |
-| `apex-motion/comparar.html` | `apex/index.html` |
-| `apex-motion/assets/img/porsche.webp` | `apex/assets/img/porsche.webp` |
-| `apex-motion/assets/img/ferrari.webp` | `apex/assets/img/ferrari.webp` |
-| `apex-motion/assets/img/mclaren.webp` | `apex/assets/img/mclaren.webp` |
-| `apex-motion/assets/img/cockpit.webp` | `apex/assets/img/cockpit.webp` |
+```sh
+python3 comparacao/gerar.py --publicar ../apex-publico
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../apex-publico
+```
 
-Renomeie apenas a cópia enviada. O `index.html` da raiz do repositório redireciona para a estrutura de desenvolvimento. Preserve a configuração da hospedagem e mantenha o repositório, os geradores, os fontes PHP e as cópias de segurança fora da pasta pública. Se o provedor oferecer ajustes de cache, use revalidação no HTML e cache curto nas fotos, pois seus nomes se repetem a cada atualização.
+1. Abra a [prévia local](http://127.0.0.1:8080/) e teste **Próximo carro**, **Abrir ficha** e **Ampliar**. Use um servidor HTTP para a versão web, pois ela abre as três vitrines em arquivos separados da mesma origem. O cabeçalho aparece enquanto o navegador baixa os recursos compartilhados. Para abrir pelo próprio arquivo, use o comparador offline.
+2. Faça uma cópia da versão publicada e preserve a configuração da hospedagem. Envie a pasta `assets/` gerada e, por último, o `index.html` gerado para a pasta pública `apex/`. Mantenha as imagens AVIF e WebP, as licenças e as subpastas juntas. Os geradores, o PHP, os backups e o restante do repositório ficam fora da pasta pública.
+3. Confira a URL pública em uma janela privada. Se os nomes dos arquivos forem mantidos entre publicações, configure revalidação dos arquivos HTML e cache curto para os demais recursos. O comparador e suas vitrines usam `noindex,nofollow` para manter a demonstração fora dos resultados de busca.
 
 ### Sobre a demonstração
 
