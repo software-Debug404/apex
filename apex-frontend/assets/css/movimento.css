@@ -97,14 +97,6 @@
     transform: translateX(290%) skewX(-24deg);
   }
 }
-@keyframes unfold {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 @keyframes lift {
   from {
     opacity: 0;
@@ -270,10 +262,6 @@
   }
   .intro .label {
     animation: lift 0.75s var(--intro-delay) var(--ease) backwards;
-  }
-  .intro .label::before {
-    transform-origin: left;
-    animation: unfold 0.65s var(--intro-delay) var(--ease) backwards;
   }
   .intro .btn {
     animation: lift 0.65s calc(var(--intro-delay) + 0.29s) var(--ease) backwards;

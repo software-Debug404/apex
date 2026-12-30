@@ -345,20 +345,11 @@ img.unavailable {
   transform: translateY(-50%);
 }
 .label {
-  display: flex;
-  align-items: center;
-  gap: 16px;
   color: var(--warm);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.25em;
   font-size: 13px;
-}
-.label::before {
-  content: '';
-  height: 2px;
-  width: 40px;
-  background: var(--accent);
 }
 .intro .label {
   font-size: clamp(14px, 1.1vw, 20px);
@@ -642,10 +633,6 @@ img.unavailable {
   }
   .intro .label {
     font-size: 12px;
-    gap: 12px;
-  }
-  .intro .label:before {
-    width: 32px;
   }
   .intro .btn {
     min-width: 0;
@@ -1085,9 +1072,6 @@ dialog::backdrop {
   font-size: 12px;
   color: white;
 }
-.detail-head .label:before {
-  width: 27px;
-}
 .detail-body {
   padding: 26px var(--gap);
 }
@@ -1414,7 +1398,6 @@ tbody tr:last-child td {
   }
   .detail-head .label {
     font-size: 10px;
-    gap: 10px;
   }
   .detail-head h2 {
     font-size: clamp(38px, 10vw, 60px);
@@ -1553,14 +1536,6 @@ tbody tr:last-child td {
     transform: scale(1);
   }
 }
-@keyframes reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   .intro .label {
     animation: lift 0.46s var(--ease) both;
@@ -1586,13 +1561,6 @@ tbody tr:last-child td {
       animation: arrive linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 70%;
-    }
-    .section-head .label::before,
-    .about-copy .label::before,
-    .faq .label::before {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
     }
   }
 }
